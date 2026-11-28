@@ -20,7 +20,7 @@ export function CaseStudyModal({ project, onClose, onPutToWork }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.96 }}
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-2xl bg-[#F2EFE9] text-[#141414] border-2 border-[#141414] shadow-2xl overflow-hidden my-auto"
+          className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#F2EFE9] text-[#141414] border-2 border-[#141414] shadow-2xl my-auto"
         >
           <button
             onClick={onClose}
@@ -48,11 +48,11 @@ export function CaseStudyModal({ project, onClose, onPutToWork }) {
           </div>
 
           {/* Metrics Strip */}
-          <div className="grid grid-cols-3 border-b border-[#141414]/15 bg-white">
+          <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-[#141414]/15 bg-white">
             {project.metrics.map((metric) => (
               <div
                 key={metric}
-                className="p-4 text-center border-r last:border-r-0 border-[#141414]/15 font-typewriter text-xs sm:text-sm font-bold text-[#E32619]"
+                className="p-3.5 sm:p-4 text-center border-b sm:border-b-0 sm:border-r last:border-b-0 last:border-r-0 border-[#141414]/15 font-typewriter text-xs sm:text-sm font-bold text-[#E32619]"
               >
                 {metric}
               </div>

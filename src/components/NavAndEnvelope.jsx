@@ -126,7 +126,7 @@ export default function NavAndEnvelope({ onOpenContact, onReplayIntro, onLogoBur
                 y: { type: 'spring', stiffness: 120, damping: 16, delay: 0.22 },
                 opacity: { duration: 0.35, delay: 0.22 },
               }}
-              className="hidden md:flex absolute top-0 right-12 lg:right-24 xl:right-32 z-10 pointer-events-none select-none flex-col items-center"
+              className="flex absolute top-0 right-1 sm:right-10 lg:right-24 xl:right-32 z-10 pointer-events-none select-none flex-col items-center opacity-45 sm:opacity-75 md:opacity-100"
             >
               <motion.div
                 style={{
@@ -139,7 +139,7 @@ export default function NavAndEnvelope({ onOpenContact, onReplayIntro, onLogoBur
                 <img
                   src="/menu-spiderman.png"
                   alt="Spider-Man hanging cutout"
-                  className="h-[74vh] lg:h-[82vh] w-auto object-contain object-top drop-shadow-[0_24px_38px_rgba(0,0,0,0.7)]"
+                  className="h-[44vh] sm:h-[58vh] md:h-[74vh] lg:h-[82vh] w-auto object-contain object-top drop-shadow-[0_24px_38px_rgba(0,0,0,0.7)]"
                 />
               </motion.div>
             </motion.div>
@@ -178,7 +178,7 @@ export default function NavAndEnvelope({ onOpenContact, onReplayIntro, onLogoBur
                         href={item.href}
                         onMouseEnter={() => setActiveNavIdx(idx)}
                         onClick={() => handleNavClick(item, idx)}
-                        className={`font-display-impact text-6xl sm:text-8xl lg:text-[98px] leading-[0.88] tracking-tight text-left transition-colors duration-200 ${
+                        className={`font-display-impact text-5xl sm:text-8xl lg:text-[98px] leading-[0.88] tracking-tight text-left transition-colors duration-200 ${
                           isActive
                             ? 'text-[#F2EFE9]'
                             : 'text-[#43403E] hover:text-[#F2EFE9]'

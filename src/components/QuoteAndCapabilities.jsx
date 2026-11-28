@@ -17,7 +17,7 @@ function CapabilityWord({ word }) {
     <motion.div
       ref={ref}
       style={{ filter, color, opacity }}
-      className="font-display-impact text-6xl sm:text-8xl lg:text-[114px] xl:text-[128px] leading-[0.88] tracking-[-0.015em] select-none will-change-[filter,opacity]"
+      className="font-display-impact text-5xl sm:text-8xl lg:text-[114px] xl:text-[128px] leading-[0.88] tracking-[-0.015em] select-none will-change-[filter,opacity]"
     >
       {word}
     </motion.div>

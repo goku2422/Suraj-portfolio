@@ -169,23 +169,25 @@ export default function WorkCollage({ onSelectProject }) {
       </div>
 
       {/* MOBILE: Clean Vertical Staggered Cards */}
-      <div className="md:hidden py-20 px-5">
-        <h2 className="font-display-impact text-5xl text-[#E32619] text-center whitespace-pre-line mb-12">
+      <div className="md:hidden py-20 px-5 overflow-x-clip">
+        <h2 className="font-display-impact text-5xl sm:text-6xl text-[#E32619] text-center whitespace-pre-line mb-12">
           {headline}
         </h2>
-        <div className="flex flex-col items-center gap-6">
+        <div className="flex flex-col items-center gap-8">
           {cards.map((card, idx) => {
             const isMonoCard = idx === 1;
+            const mobileTilt = idx % 2 === 0 ? '-2deg' : '2deg';
             return (
               <motion.article
                 key={card.id}
                 initial={{ opacity: 0, y: 36 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.18 }}
+                whileTap={{ scale: 0.97 }}
                 transition={{ duration: 0.45 }}
                 onClick={() => onSelectProject(card)}
-                style={{ rotate: card.tilt }}
-                className={`relative w-full max-w-[300px] aspect-square rounded-sm shadow-xl overflow-hidden border cursor-pointer ${
+                style={{ rotate: mobileTilt }}
+                className={`relative w-full max-w-[320px] aspect-square rounded-sm shadow-2xl overflow-hidden border cursor-pointer ${
                   isMonoCard
                     ? 'bg-[#D6D3CC] border-black/15'
                     : 'crimson-card-bg border-black/25'
@@ -194,21 +196,27 @@ export default function WorkCollage({ onSelectProject }) {
                 <img
                   src={card.image}
                   alt={card.title}
-                  className="absolute inset-0 h-full w-full object-cover grayscale contrast-125 opacity-90"
+                  className={`absolute grayscale contrast-125 ${
+                    isMonoCard
+                      ? 'inset-0 h-full w-full object-cover brightness-105'
+                      : 'right-0 bottom-0 h-[86%] w-[78%] object-cover brightness-95 mix-blend-luminosity opacity-90'
+                  }`}
                 />
-                {!isMonoCard && (
+                {!isMonoCard ? (
                   <div className="absolute inset-0 bg-gradient-to-tr from-[#7A120F]/90 via-transparent to-[#9E1B16]/45" />
+                ) : (
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                 )}
                 {card.topNote && (
-                  <p className="relative z-10 p-4 font-typewriter text-xs text-[#F2EFE9] whitespace-pre-line max-w-[180px]">
+                  <p className="relative z-10 p-4 font-typewriter text-xs text-[#F2EFE9] whitespace-pre-line max-w-[185px]">
                     {card.topNote}
                   </p>
                 )}
-                <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between">
+                <div className="absolute bottom-3 left-3 right-3 z-10 flex items-end justify-between gap-2">
                   <span className="font-typewriter text-[10px] bg-black/55 text-[#F2EFE9] px-2 py-1">
                     {card.title}
                   </span>
-                  <span className="font-typewriter text-[11px] bg-[#F2EFE9] text-[#141414] px-2.5 py-0.5">
+                  <span className="font-typewriter text-[11px] bg-[#F2EFE9] text-[#141414] px-2.5 py-0.5 shadow">
                     open ↗
                   </span>
                 </div>

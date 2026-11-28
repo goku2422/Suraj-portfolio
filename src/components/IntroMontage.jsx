@@ -156,7 +156,7 @@ export default function IntroMontage({ onComplete }) {
       {/* Center Cinematic Stage: Framed Photo + Synced Kinetic Typography */}
       <div className="relative z-20 mx-auto w-full max-w-5xl px-5 sm:px-10 my-auto flex flex-col items-center justify-center gap-6 sm:gap-8">
         {/* Main Cinematic Frame */}
-        <div className="relative w-full max-w-3xl aspect-[16/9] sm:aspect-[16/8.5] rounded-sm overflow-hidden border border-white/15 bg-black shadow-[0_30px_90px_rgba(0,0,0,0.75)]">
+        <div className="relative w-full max-w-3xl aspect-[4/3] sm:aspect-[16/8.5] rounded-sm overflow-hidden border border-white/15 bg-black shadow-[0_30px_90px_rgba(0,0,0,0.75)]">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentScene.id}

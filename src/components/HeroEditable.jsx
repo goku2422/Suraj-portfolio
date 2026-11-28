@@ -108,17 +108,17 @@ export default function HeroEditable({ ready = true }) {
           </div>
 
           {/* RIGHT WORDS: INTERACTIVE {{ VISITOR NAME }} / TYPEWRITER + SURAJ */}
-          <div className="md:col-span-4 flex flex-col justify-center items-start md:items-start gap-8 md:gap-16 z-20 md:pl-6">
+          <div className="md:col-span-4 flex flex-col justify-center items-center text-center md:text-left md:items-start gap-6 md:gap-16 z-20 md:pl-6">
             {/* Click-to-edit {{ VISITOR NAME }} replicating 00:43 - 00:50 */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.08 }}
-              className="group relative"
+              className="group relative max-w-full"
             >
               {isEditingName ? (
-                <div className="inline-flex items-center gap-1 font-display-impact text-[#E32619] text-5xl sm:text-7xl lg:text-[96px] leading-none">
-                  <span className="text-[#141414]/60 text-4xl sm:text-6xl">{'{{'}</span>
+                <div className="inline-flex items-center gap-1 font-display-impact text-[#E32619] text-4xl sm:text-7xl lg:text-[96px] leading-none max-w-full">
+                  <span className="text-[#141414]/60 text-3xl sm:text-6xl">{'{{'}</span>
                   <input
                     autoFocus
                     type="text"
@@ -139,17 +139,17 @@ export default function HeroEditable({ ready = true }) {
                         setIsEditingName(false);
                       }
                     }}
-                    className="w-[4.5ch] min-w-[160px] bg-transparent text-[#E32619] uppercase outline-none border-b-2 border-[#E32619]"
+                    className="w-[4.5ch] min-w-[110px] max-w-[60vw] bg-transparent text-[#E32619] uppercase outline-none border-b-2 border-[#E32619]"
                   />
-                  <span className="text-[#141414]/60 text-4xl sm:text-6xl">{'}}'}</span>
+                  <span className="text-[#141414]/60 text-3xl sm:text-6xl">{'}}'}</span>
                 </div>
               ) : (
                 <button
                   onClick={() => setIsEditingName(true)}
                   title="Click to personalize with your name"
-                  className="text-left group cursor-text"
+                  className="text-center md:text-left group cursor-text max-w-full"
                 >
-                  <span className="font-display-impact text-[#E32619] text-[15vw] sm:text-8xl lg:text-[116px] xl:text-[128px] leading-[0.84] block group-hover:opacity-85 transition-opacity">
+                  <span className="font-display-impact text-[#E32619] text-[14vw] sm:text-8xl lg:text-[116px] xl:text-[128px] leading-[0.84] block group-hover:opacity-85 transition-opacity break-words">
                     {visitorName}
                   </span>
                   <span className="mt-1.5 inline-block font-typewriter text-[11px] sm:text-xs uppercase tracking-wider text-[#141414]/50 group-hover:text-[#E32619] transition-colors">
@@ -164,14 +164,14 @@ export default function HeroEditable({ ready = true }) {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.18 }}
-              className="relative"
+              className="relative max-w-full"
             >
-              <p className="font-typewriter text-xs sm:text-sm uppercase tracking-wider text-[#141414]/85 mb-2 min-h-[20px]">
+              <p className="font-typewriter text-[11px] sm:text-sm uppercase tracking-wider text-[#141414]/85 mb-2 min-h-[20px]">
                 {fullTagline.slice(0, typedLength)}
                 <span className="animate-pulse text-[#E32619]">|</span>
               </p>
 
-              <div className="relative inline-flex items-start gap-2">
+              <div className="relative inline-flex items-start justify-center md:justify-start gap-2">
                 {/* Tiny hand-drawn red arrow pointing at SURAJ */}
                 <span
                   aria-hidden="true"

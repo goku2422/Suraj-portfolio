@@ -46,24 +46,24 @@ export default function UnfairAdvantageBanner({ onOpenContact }) {
       <div className="pointer-events-none absolute inset-0 flex flex-col justify-center gap-1 sm:gap-2 px-4">
         <motion.div
           style={{ x: row1X }}
-          className="flex items-center justify-center gap-10 sm:gap-28 whitespace-nowrap"
+          className="flex items-center justify-center gap-5 sm:gap-28 whitespace-nowrap"
         >
-          <span className="font-display-impact text-7xl sm:text-9xl lg:text-[148px] xl:text-[164px] text-[#E32619] leading-[0.82]">
+          <span className="font-display-impact text-5xl sm:text-9xl lg:text-[148px] xl:text-[164px] text-[#E32619] leading-[0.82]">
             HIRE
           </span>
-          <span className="font-display-impact text-7xl sm:text-9xl lg:text-[148px] xl:text-[164px] text-[#E32619] leading-[0.82]">
+          <span className="font-display-impact text-5xl sm:text-9xl lg:text-[148px] xl:text-[164px] text-[#E32619] leading-[0.82]">
             ADVANTAGE
           </span>
         </motion.div>
 
         <motion.div
           style={{ x: row2X }}
-          className="flex items-center justify-center gap-10 sm:gap-24 whitespace-nowrap"
+          className="flex items-center justify-center gap-5 sm:gap-24 whitespace-nowrap"
         >
-          <span className="font-display-impact text-7xl sm:text-9xl lg:text-[148px] xl:text-[164px] text-[#E32619] leading-[0.82]">
+          <span className="font-display-impact text-5xl sm:text-9xl lg:text-[148px] xl:text-[164px] text-[#E32619] leading-[0.82]">
             UNFAIR
           </span>
-          <span className="font-display-impact text-7xl sm:text-9xl lg:text-[148px] xl:text-[164px] text-[#E32619] leading-[0.82]">
+          <span className="font-display-impact text-5xl sm:text-9xl lg:text-[148px] xl:text-[164px] text-[#E32619] leading-[0.82]">
             YOUR
           </span>
         </motion.div>
