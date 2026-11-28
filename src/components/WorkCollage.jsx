@@ -10,7 +10,17 @@ import { editorialData } from '../data/portfolioData';
  * 3. Hovering a card lifts it forward with "open ↗"; clicking opens the case modal.
  * 4. Once all 4 cards have landed, the whole collage scrolls up naturally into "BEFORE YOU ASK...".
  */
-function CollageCard({ card, idx, scrollYProgress, yRange, targetY, isHovered, onHover, onSelect }) {
+function CollageCard({
+  card,
+  idx,
+  scrollYProgress,
+  yRange,
+  targetY,
+  isHovered,
+  hasAnyHover,
+  onHover,
+  onSelect,
+}) {
   const y = useTransform(scrollYProgress, yRange, ['90vh', `${targetY}px`]);
   const opacity = useTransform(
     scrollYProgress,
@@ -18,107 +28,122 @@ function CollageCard({ card, idx, scrollYProgress, yRange, targetY, isHovered, o
     [0, 1]
   );
 
-  // Match the reference video where Card 2 (index 1) has a light B&W paper look
+  // Match the reference video where Card 2 (index 1) has a B&W textured look
   // while Cards 1, 3, 4 have the rich crimson textured card look
   const isMonoCard = idx === 1;
+  const baseTilt = parseFloat(card.tilt) || 0;
 
   return (
-    <motion.article
+    <motion.div
       style={{
         y,
         opacity,
-        rotate: isHovered ? '0deg' : card.tilt,
         zIndex: isHovered ? 50 : 10 + idx,
       }}
-      onMouseEnter={() => onHover(card.id)}
-      onMouseLeave={() => onHover(null)}
-      onClick={() => onSelect(card)}
-      whileHover={{ scale: 1.04 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-      className={`relative w-[300px] lg:w-[370px] xl:w-[400px] aspect-square rounded-sm shadow-2xl cursor-pointer overflow-hidden select-none shrink-0 border ${
-        idx > 0 ? '-ml-16 lg:-ml-20' : ''
-      } ${
-        isMonoCard
-          ? 'mono-card-bg border-black/25'
-          : 'crimson-card-bg border-black/25'
-      }`}
+      className={`relative shrink-0 ${idx > 0 ? '-ml-16 lg:-ml-20' : ''}`}
     >
-      {/* Photo Cutout or Sticker Cutout */}
-      {card.isStickerCutout ? (
-        <div className="absolute inset-0 flex items-center justify-center p-6 z-10 pointer-events-none">
-          <img
-            src={card.image}
-            alt={card.title}
-            className="max-h-[62%] max-w-[85%] w-auto h-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.48)] transition-transform duration-500"
-            style={{
-              transform: isHovered ? 'scale(1.07) rotate(-2deg)' : 'scale(1) rotate(-2deg)',
-            }}
-          />
-        </div>
-      ) : (
-        <>
-          <img
-            src={card.image}
-            alt={card.title}
-            className={`absolute transition-transform duration-500 grayscale contrast-125 ${
-              isMonoCard
-                ? 'inset-0 h-full w-full object-cover brightness-105'
-                : 'right-0 bottom-0 h-[86%] w-[78%] object-cover brightness-95 mix-blend-luminosity opacity-90'
-            }`}
-            style={{
-              transform: isHovered ? 'scale(1.06)' : 'scale(1)',
-            }}
-          />
+      <motion.article
+        initial={false}
+        animate={{
+          scale: isHovered ? 1.08 : hasAnyHover ? 0.98 : 1,
+          y: isHovered ? -18 : 0,
+          rotate: isHovered ? 0 : baseTilt,
+        }}
+        transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+        onMouseEnter={() => onHover(card.id)}
+        onMouseLeave={() => onHover(null)}
+        onClick={() => onSelect(card)}
+        className={`relative w-[300px] lg:w-[370px] xl:w-[400px] aspect-square rounded-sm cursor-pointer overflow-hidden select-none border transition-shadow duration-300 ${
+          isHovered
+            ? 'shadow-[0_32px_65px_rgba(0,0,0,0.52)]'
+            : 'shadow-2xl'
+        } ${
+          isMonoCard
+            ? 'mono-card-bg border-black/25'
+            : 'crimson-card-bg border-black/25'
+        }`}
+      >
+        {/* Photo Cutout or Sticker Cutout */}
+        {card.isStickerCutout ? (
+          <div className="absolute inset-0 flex items-center justify-center p-6 z-10 pointer-events-none">
+            <motion.img
+              src={card.image}
+              alt={card.title}
+              animate={{
+                scale: isHovered ? 1.07 : 1,
+                rotate: isHovered ? 0 : -2,
+              }}
+              transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+              className="max-h-[62%] max-w-[85%] w-auto h-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.48)]"
+            />
+          </div>
+        ) : (
+          <>
+            <img
+              src={card.image}
+              alt={card.title}
+              className={`absolute transition-transform duration-500 grayscale contrast-125 ${
+                isMonoCard
+                  ? 'inset-0 h-full w-full object-cover brightness-105'
+                  : 'right-0 bottom-0 h-[86%] w-[78%] object-cover brightness-95 mix-blend-luminosity opacity-90'
+              }`}
+              style={{
+                transform: isHovered ? 'scale(1.06)' : 'scale(1)',
+              }}
+            />
 
-          {/* Editorial Contrast Overlay */}
-          {!isMonoCard ? (
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#7A120F]/90 via-transparent to-[#9E1B16]/45" />
+            {/* Editorial Contrast Overlay */}
+            {!isMonoCard ? (
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#7A120F]/90 via-transparent to-[#9E1B16]/45" />
+            ) : (
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+            )}
+          </>
+        )}
+
+        {/* Top Margin Annotation + Hover-Only "open ↗" Prompt (00:08 - 00:12) */}
+        <div className="relative z-20 p-5 flex items-start justify-between gap-2">
+          {card.topNote ? (
+            <p className="font-typewriter text-[11px] lg:text-xs leading-snug text-[#F2EFE9] whitespace-pre-line max-w-[195px]">
+              {card.topNote}
+            </p>
           ) : (
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+            <span />
           )}
-        </>
-      )}
 
-      {/* Top Margin Annotation + Non-overlapping Open Prompt */}
-      <div className="relative z-20 p-5 flex items-start justify-between gap-2">
-        {card.topNote ? (
-          <p className="font-typewriter text-[11px] lg:text-xs leading-snug text-[#F2EFE9] whitespace-pre-line max-w-[185px]">
-            {card.topNote}
-          </p>
-        ) : (
-          <span />
-        )}
-
-        <span
-          className={`font-typewriter text-xs px-2.5 py-1 transition-all duration-200 shrink-0 ${
-            isHovered
-              ? 'bg-[#F2EFE9] text-[#141414] opacity-100 shadow-md'
-              : 'bg-black/35 text-[#F2EFE9] opacity-90'
-          }`}
-        >
-          open ↗
-        </span>
-      </div>
-
-      {/* Bottom Margin Note / Category */}
-      <div className="absolute bottom-4 left-4 right-4 z-20 flex items-end justify-end gap-2">
-        {card.bottomNote ? (
-          <p
-            className={`font-typewriter text-[11px] leading-snug whitespace-pre-line px-2 py-1 text-right ${
-              isMonoCard
-                ? 'bg-[#141414]/85 text-[#F2EFE9]'
-                : 'bg-black/40 text-[#F2EFE9]'
-            }`}
+          <motion.span
+            initial={false}
+            animate={{
+              opacity: isHovered ? 1 : 0,
+              y: isHovered ? 0 : 6,
+            }}
+            transition={{ duration: 0.2 }}
+            className="font-typewriter text-xs px-2.5 py-1 bg-[#F2EFE9] text-[#141414] shadow-md shrink-0 pointer-events-none"
           >
-            {card.bottomNote}
-          </p>
-        ) : (
-          <span className="font-typewriter text-[10px] uppercase tracking-wider text-white/85 bg-black/40 px-2 py-0.5">
-            {card.title}
-          </span>
-        )}
-      </div>
-    </motion.article>
+            open ↗
+          </motion.span>
+        </div>
+
+        {/* Bottom Margin Note / Category */}
+        <div className="absolute bottom-4 left-4 right-4 z-20 flex items-end justify-end gap-2">
+          {card.bottomNote ? (
+            <p
+              className={`font-typewriter text-[11px] leading-snug whitespace-pre-line px-2 py-1 text-right ${
+                isMonoCard
+                  ? 'bg-[#141414]/85 text-[#F2EFE9]'
+                  : 'bg-black/40 text-[#F2EFE9]'
+              }`}
+            >
+              {card.bottomNote}
+            </p>
+          ) : (
+            <span className="font-typewriter text-[10px] uppercase tracking-wider text-white/85 bg-black/40 px-2 py-0.5">
+              {card.title}
+            </span>
+          )}
+        </div>
+      </motion.article>
+    </motion.div>
   );
 }
 
@@ -174,6 +199,7 @@ export default function WorkCollage({ onSelectProject }) {
                     yRange={cfg.yRange}
                     targetY={cfg.targetY}
                     isHovered={hoveredId === card.id}
+                    hasAnyHover={hoveredId !== null}
                     onHover={setHoveredId}
                     onSelect={onSelectProject}
                   />
