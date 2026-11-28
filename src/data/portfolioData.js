@@ -1,0 +1,206 @@
+export const editorialData = {
+  brand: {
+    scriptName: 'Suraj',
+    fullName: 'SURAJ',
+    defaultVisitorName: 'FRIEND',
+    taglineTyped: 'A SOCIAL MEDIA MANAGER / STRATEGIST WITH CHUTZPAH...',
+    email: 'sc5544221@gmail.com',
+    whatsappNumber: '918955606643',
+    year: '2026',
+    watermarkBottom: 'NO BORING FEEDS',
+  },
+
+  introFrames: [
+    {
+      id: 'defender',
+      step: '01',
+      label: 'AMBITION 01',
+      prefix: 'Need Money for My',
+      highlight: 'Defender',
+      emoji: '🚙',
+      fullText: 'Need Money for My Defender 🚙',
+      image: '/intro/defender.jpg',
+    },
+    {
+      id: 'gold',
+      step: '02',
+      label: 'AMBITION 02',
+      prefix: 'Need Money for',
+      highlight: 'Gold',
+      emoji: '✨',
+      fullText: 'Need Money for Gold ✨',
+      image: '/intro/gold.jpg',
+    },
+    {
+      id: 'travel',
+      step: '03',
+      label: 'AMBITION 03',
+      prefix: 'Need Money for',
+      highlight: 'International Tours',
+      emoji: '🌍',
+      fullText: 'Need Money for International Tours 🌍',
+      image: '/intro/travel.jpg',
+    },
+    {
+      id: 'superbike',
+      step: '04',
+      label: 'AMBITION 04',
+      prefix: 'Need Money for My',
+      highlight: 'Dream Sports Bike',
+      emoji: '🏍️',
+      fullText: 'Need Money for My Dream Sports Bike 🏍️',
+      image: '/intro/superbike.jpg',
+    },
+  ],
+
+  hero: {
+    portraitImage: '/suraj-character.png',
+    portraitAlt: 'Suraj — Social Media Manager 3D character',
+  },
+
+  quote: {
+    lines: [
+      '"you\'re not here to play',
+      'safe — you hijack the feed,',
+      'spark obsession, and turn',
+      'quiet brands unforgettable...',
+      "that's your chaos.",
+      "that's your superpower.\"",
+    ],
+    attribution: '- my ex-client',
+  },
+
+  capabilities: {
+    headline: "I'M YOUR PERSON TO GET SH*T DONE",
+    body: "I've audited dead Instagram feeds and rebuilt them in days. I've rescued brand socials from being beige corporate wallpaper. I've scripted Reels and carousels that customers actually share, save, and buy from. Name it, I've grown it. If not, eh, I'll figure it out. Whenever, wherever, I don't do mediocre.",
+    cta: '[ PUT ME TO WORK ]',
+    list: [
+      'REELS & HOOKS',
+      'CREATIVE DIRECTION',
+      'SOCIAL STRATEGY',
+      'COMMUNITY GROWTH',
+      'BRANDING',
+      'PAID SOCIAL',
+      'CAMPAIGNS',
+    ],
+  },
+
+  workSection: {
+    headline: "WORK I'M SUPER\nPROUD OF.",
+    cards: [
+      {
+        id: 'feed-revamp',
+        topNote: 'anatomy of a\nscroll-stopper?',
+        bottomNote: 'homepage & feed\nrevamp?',
+        image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=85',
+        category: 'Feed & Reels Revamp',
+        title: 'SOLAIRE SKIN',
+        metrics: ['2.4M Organic Views', '+340% Reach', '48K → 112K Followers'],
+        summary: 'Took an overly polished, silent D2C skincare grid and injected raw POV hooks, texture ASMR Reels, and hyper-fast community replies.',
+        deliverables: ['20 Reels / Month', 'Carousel Hook System', 'Daily Comment & DM Nurture', '30-Day Launch Calendar'],
+        tilt: '-4deg',
+      },
+      {
+        id: 'crowd-attention',
+        topNote: '',
+        bottomNote: 'bringing whimsy\nand 3.1x footfall to\na quiet local café',
+        image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=85',
+        category: 'Local Virality & UGC',
+        title: 'VELOUR ROASTERY',
+        metrics: ['5.4% Avg Engagement', '3.1x Weekend Walk-ins', '4.2K Saves / Post'],
+        summary: 'Turned passive city foodies into obsessed regulars with a weekly "Secret Pour" Reels series and micro-creator tasting mornings.',
+        deliverables: ['Batch Shoot Direction', 'Sound-Design Reels', 'Creator Seeding', 'Story Conversion Polls'],
+        tilt: '2deg',
+      },
+      {
+        id: 'launch-tornado',
+        topNote: 'my first full-\nblown, last-minute\ntornado campaign:\nDrop Launch.',
+        bottomNote: '',
+        image: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=85',
+        category: 'Drop Launch Sprint',
+        title: 'TERRA CARRY',
+        metrics: ['1.1M Launch Reach', '620K+ Shares & Saves', '3.9x Ad Creative ROAS'],
+        summary: 'Built an 18-variation 3-second hook testing matrix ahead of their flagship commuter drop — driving sell-out momentum in week one.',
+        deliverables: ['Hook Testing Matrix', 'Founder Talking-Head Scripts', 'Whitelisted UGC Briefs', 'IG + TikTok Cross-Post'],
+        tilt: '-2.5deg',
+      },
+      {
+        id: 'email-drip-meme',
+        topNote: 'I snuck a meme\nseries into a serious\nB2B founder feed',
+        bottomNote: 'open ↗',
+        image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=85',
+        category: 'Founder Personal Brand',
+        title: 'KAI STUDIO',
+        metrics: ['+210% Profile Visits', '42 Inbound Leads/mo', '11 Viral Carousels'],
+        summary: 'Replaced stiff LinkedIn/IG graphics with sharp cultural commentary, unhinged-smart carousels, and honest behind-the-scenes clips.',
+        deliverables: ['Tone of Voice Bible', 'Weekly Trend Radar', 'LinkedIn + IG Carousels', 'Monthly Analytics Audit'],
+        tilt: '3.5deg',
+      },
+    ],
+  },
+
+  beforeYouAsk: {
+    headline: 'BEFORE\nYOU\nASK...',
+    items: [
+      {
+        num: '01',
+        q: 'HOW SOON ARE YOU READY TO START?',
+        a: 'yesterday.',
+      },
+      {
+        num: '02',
+        q: 'HOW LONG HAVE YOU BEEN IN THE SHOW BIZ?',
+        a: 'long enough to read an analytics dashboard in 10 seconds, bold enough to kill boring ideas.',
+      },
+      {
+        num: '03',
+        q: 'WHO SHOULD NOT HIRE YOU?',
+        a: "if you want a yes-person who just 'posts pretty quotes' on a schedule, I'm not your manager. I also don't work with brands afraid of having an opinion.",
+      },
+      {
+        num: '04',
+        q: "WHAT'S THE FASTEST WAY TO GET MY BEST WORK?",
+        a: 'give me creative freedom, brutal honesty, and access to raw behind-the-scenes clips. watch the reach explode.',
+      },
+      {
+        num: '05',
+        q: 'WHAT MAKES YOU DANGEROUS?',
+        a: 'taste + retention data + unhealthy obsession.',
+      },
+      {
+        num: '06',
+        q: 'WHAT DO YOU STILL SUCK AT?',
+        a: 'pretending a dead trend is still cool, or staying quiet when a client asks to put a 400-word essay inside a Reel.',
+      },
+    ],
+  },
+
+  unfairAdvantage: {
+    scriptLine: 'hire your unfair advantage.',
+    redWords: ['HIRE', 'YOUR', 'UNFAIR', 'ADVANTAGE'],
+  },
+
+  footer: {
+    bio: "I'm even better in conversation.",
+    subBio: 'Say hi at',
+    socials: [
+      { label: 'INSTAGRAM', href: 'https://instagram.com' },
+      { label: 'LINKEDIN', href: 'https://linkedin.com' },
+      { label: 'TWITTER', href: 'https://x.com' },
+      { label: 'MAIL', href: 'mailto:sc5544221@gmail.com' },
+      { label: 'WHATSAPP', href: 'https://wa.me/918955606643' },
+    ],
+    col1: [
+      { label: 'WORK', num: '01', href: '#work' },
+      { label: 'ABOUT', num: '02', href: '#capabilities' },
+      { label: 'QUOTE', num: '03', href: '#quote' },
+      { label: 'FAQ', num: '04', href: '#faq' },
+    ],
+    col2: [
+      { label: 'FEED REVAMP', num: '05', projectId: 'feed-revamp' },
+      { label: 'LOCAL VIRALITY', num: '06', projectId: 'crowd-attention' },
+      { label: 'LAUNCH SPRINT', num: '07', projectId: 'launch-tornado' },
+      { label: 'FOUNDER BRAND', num: '08', projectId: 'email-drip-meme' },
+    ],
+  },
+};
