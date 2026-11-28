@@ -70,6 +70,33 @@ export function CaseStudyModal({ project, onClose, onPutToWork }) {
               </p>
             </div>
 
+            {project.proofImage && (
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <h4 className="font-typewriter text-[11px] uppercase tracking-widest text-[#141414]/65 font-bold">
+                    LIVE INSTAGRAM REELS &amp; FEED PROOF
+                  </h4>
+                  {project.instagramUrl && (
+                    <a
+                      href={project.instagramUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 font-typewriter text-[11px] font-bold text-[#E32619] hover:underline"
+                    >
+                      OPEN INSTAGRAM <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
+                <div className="overflow-hidden border border-[#141414]/20 bg-[#111]">
+                  <img
+                    src={project.proofImage}
+                    alt={`${project.title} work showcase`}
+                    className="w-full h-auto object-contain"
+                  />
+                </div>
+              </div>
+            )}
+
             <div>
               <h4 className="font-typewriter text-[11px] uppercase tracking-widest text-[#141414]/60 font-bold mb-3">
                 DELIVERABLES
