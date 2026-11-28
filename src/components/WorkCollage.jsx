@@ -43,52 +43,68 @@ function CollageCard({ card, idx, scrollYProgress, yRange, targetY, isHovered, o
           : 'crimson-card-bg border-black/25'
       }`}
     >
-      {/* Photo Cutout */}
-      <img
-        src={card.image}
-        alt={card.title}
-        className={`absolute transition-transform duration-500 grayscale contrast-125 ${
-          isMonoCard
-            ? 'inset-0 h-full w-full object-cover brightness-105'
-            : 'right-0 bottom-0 h-[86%] w-[78%] object-cover brightness-95 mix-blend-luminosity opacity-90'
-        }`}
-        style={{
-          transform: isHovered ? 'scale(1.06)' : 'scale(1)',
-        }}
-      />
-
-      {/* Editorial Contrast Overlay */}
-      {!isMonoCard ? (
-        <div className="absolute inset-0 bg-gradient-to-tr from-[#7A120F]/90 via-transparent to-[#9E1B16]/45" />
+      {/* Photo Cutout or Sticker Cutout */}
+      {card.isStickerCutout ? (
+        <div className="absolute inset-0 flex items-center justify-center p-5 z-10 pointer-events-none">
+          <img
+            src={card.image}
+            alt={card.title}
+            className="w-[88%] h-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)] transition-transform duration-500"
+            style={{
+              transform: isHovered ? 'scale(1.07) rotate(-2deg)' : 'scale(1) rotate(-2deg)',
+            }}
+          />
+        </div>
       ) : (
-        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+        <>
+          <img
+            src={card.image}
+            alt={card.title}
+            className={`absolute transition-transform duration-500 grayscale contrast-125 ${
+              isMonoCard
+                ? 'inset-0 h-full w-full object-cover brightness-105'
+                : 'right-0 bottom-0 h-[86%] w-[78%] object-cover brightness-95 mix-blend-luminosity opacity-90'
+            }`}
+            style={{
+              transform: isHovered ? 'scale(1.06)' : 'scale(1)',
+            }}
+          />
+
+          {/* Editorial Contrast Overlay */}
+          {!isMonoCard ? (
+            <div className="absolute inset-0 bg-gradient-to-tr from-[#7A120F]/90 via-transparent to-[#9E1B16]/45" />
+          ) : (
+            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+          )}
+        </>
       )}
 
-      {/* Top Margin Annotation */}
-      {card.topNote && (
-        <p className="relative z-10 p-5 font-typewriter text-[11px] lg:text-xs leading-snug text-[#F2EFE9] whitespace-pre-line max-w-[185px]">
-          {card.topNote}
-        </p>
-      )}
+      {/* Top Margin Annotation + Non-overlapping Open Prompt */}
+      <div className="relative z-20 p-5 flex items-start justify-between gap-2">
+        {card.topNote ? (
+          <p className="font-typewriter text-[11px] lg:text-xs leading-snug text-[#F2EFE9] whitespace-pre-line max-w-[185px]">
+            {card.topNote}
+          </p>
+        ) : (
+          <span />
+        )}
 
-      {/* Center/Left Hover "open ↗" Prompt matching 00:07 */}
-      <div
-        className={`absolute left-5 top-1/2 -translate-y-1/2 z-20 font-typewriter text-xs px-2.5 py-1 transition-all duration-200 ${
-          isHovered
-            ? 'bg-[#F2EFE9] text-[#141414] opacity-100 translate-x-0 shadow-md'
-            : isMonoCard
-            ? 'bg-black/60 text-white opacity-0 -translate-x-2'
-            : 'text-[#F2EFE9]/90 opacity-85'
-        }`}
-      >
-        open ↗
+        <span
+          className={`font-typewriter text-xs px-2.5 py-1 transition-all duration-200 shrink-0 ${
+            isHovered
+              ? 'bg-[#F2EFE9] text-[#141414] opacity-100 shadow-md'
+              : 'bg-black/35 text-[#F2EFE9] opacity-90'
+          }`}
+        >
+          open ↗
+        </span>
       </div>
 
       {/* Bottom Margin Note / Category */}
-      <div className="absolute bottom-4 left-4 right-4 z-10 flex items-end justify-between gap-2">
+      <div className="absolute bottom-4 left-4 right-4 z-20 flex items-end justify-end gap-2">
         {card.bottomNote ? (
           <p
-            className={`font-typewriter text-[11px] leading-snug whitespace-pre-line px-2 py-1 ${
+            className={`font-typewriter text-[11px] leading-snug whitespace-pre-line px-2 py-1 text-right ${
               isMonoCard
                 ? 'bg-[#141414]/85 text-[#F2EFE9]'
                 : 'bg-black/40 text-[#F2EFE9]'
@@ -193,19 +209,31 @@ export default function WorkCollage({ onSelectProject }) {
                     : 'crimson-card-bg border-black/25'
                 }`}
               >
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  className={`absolute grayscale contrast-125 ${
-                    isMonoCard
-                      ? 'inset-0 h-full w-full object-cover brightness-105'
-                      : 'right-0 bottom-0 h-[86%] w-[78%] object-cover brightness-95 mix-blend-luminosity opacity-90'
-                  }`}
-                />
-                {!isMonoCard ? (
-                  <div className="absolute inset-0 bg-gradient-to-tr from-[#7A120F]/90 via-transparent to-[#9E1B16]/45" />
+                {card.isStickerCutout ? (
+                  <div className="absolute inset-0 flex items-center justify-center p-5 z-10">
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      className="w-[88%] h-auto object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)] -rotate-2"
+                    />
+                  </div>
                 ) : (
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                  <>
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      className={`absolute grayscale contrast-125 ${
+                        isMonoCard
+                          ? 'inset-0 h-full w-full object-cover brightness-105'
+                          : 'right-0 bottom-0 h-[86%] w-[78%] object-cover brightness-95 mix-blend-luminosity opacity-90'
+                      }`}
+                    />
+                    {!isMonoCard ? (
+                      <div className="absolute inset-0 bg-gradient-to-tr from-[#7A120F]/90 via-transparent to-[#9E1B16]/45" />
+                    ) : (
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                    )}
+                  </>
                 )}
                 {card.topNote && (
                   <p className="relative z-10 p-4 font-typewriter text-xs text-[#F2EFE9] whitespace-pre-line max-w-[185px]">
