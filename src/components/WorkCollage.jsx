@@ -39,17 +39,17 @@ function CollageCard({ card, idx, scrollYProgress, yRange, targetY, isHovered, o
         idx > 0 ? '-ml-16 lg:-ml-20' : ''
       } ${
         isMonoCard
-          ? 'bg-[#D6D3CC] border-black/15'
+          ? 'mono-card-bg border-black/25'
           : 'crimson-card-bg border-black/25'
       }`}
     >
       {/* Photo Cutout or Sticker Cutout */}
       {card.isStickerCutout ? (
-        <div className="absolute inset-0 flex items-center justify-center p-5 z-10 pointer-events-none">
+        <div className="absolute inset-0 flex items-center justify-center p-6 z-10 pointer-events-none">
           <img
             src={card.image}
             alt={card.title}
-            className="w-[88%] h-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)] transition-transform duration-500"
+            className="max-h-[62%] max-w-[85%] w-auto h-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.48)] transition-transform duration-500"
             style={{
               transform: isHovered ? 'scale(1.07) rotate(-2deg)' : 'scale(1) rotate(-2deg)',
             }}
@@ -205,16 +205,16 @@ export default function WorkCollage({ onSelectProject }) {
                 style={{ rotate: mobileTilt }}
                 className={`relative w-full max-w-[320px] aspect-square rounded-sm shadow-2xl overflow-hidden border cursor-pointer ${
                   isMonoCard
-                    ? 'bg-[#D6D3CC] border-black/15'
+                    ? 'mono-card-bg border-black/25'
                     : 'crimson-card-bg border-black/25'
                 }`}
               >
                 {card.isStickerCutout ? (
-                  <div className="absolute inset-0 flex items-center justify-center p-5 z-10">
+                  <div className="absolute inset-0 flex items-center justify-center p-6 z-10">
                     <img
                       src={card.image}
                       alt={card.title}
-                      className="w-[88%] h-auto object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)] -rotate-2"
+                      className="max-h-[60%] max-w-[85%] w-auto h-auto object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.48)] -rotate-2"
                     />
                   </div>
                 ) : (
