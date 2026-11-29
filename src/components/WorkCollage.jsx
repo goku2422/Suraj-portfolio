@@ -45,16 +45,29 @@ function CollageCard({ card, idx, scrollYProgress, yRange, targetY, isHovered, o
     >
       {/* Photo Cutout or Sticker Cutout */}
       {card.isStickerCutout ? (
-        <div className="absolute inset-0 flex items-center justify-center p-6 z-10 pointer-events-none">
-          <img
-            src={card.image}
-            alt={card.title}
-            className="max-h-[62%] max-w-[85%] w-auto h-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.48)] transition-transform duration-500"
-            style={{
-              transform: isHovered ? 'scale(1.07) rotate(-2deg)' : 'scale(1) rotate(-2deg)',
-            }}
-          />
-        </div>
+        card.isLargeCutout ? (
+          <div className="absolute inset-0 flex items-end justify-center pt-3 px-2 z-10 pointer-events-none">
+            <img
+              src={card.image}
+              alt={card.title}
+              className="h-[94%] w-auto max-w-[94%] object-contain object-bottom drop-shadow-[0_18px_28px_rgba(0,0,0,0.52)] transition-transform duration-500"
+              style={{
+                transform: isHovered ? 'scale(1.05)' : 'scale(1)',
+              }}
+            />
+          </div>
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center p-6 z-10 pointer-events-none">
+            <img
+              src={card.image}
+              alt={card.title}
+              className="max-h-[62%] max-w-[85%] w-auto h-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.48)] transition-transform duration-500"
+              style={{
+                transform: isHovered ? 'scale(1.07) rotate(-2deg)' : 'scale(1) rotate(-2deg)',
+              }}
+            />
+          </div>
+        )
       ) : (
         <>
           <img
@@ -210,13 +223,23 @@ export default function WorkCollage({ onSelectProject }) {
                 }`}
               >
                 {card.isStickerCutout ? (
-                  <div className="absolute inset-0 flex items-center justify-center p-6 z-10">
-                    <img
-                      src={card.image}
-                      alt={card.title}
-                      className="max-h-[60%] max-w-[85%] w-auto h-auto object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.48)] -rotate-2"
-                    />
-                  </div>
+                  card.isLargeCutout ? (
+                    <div className="absolute inset-0 flex items-end justify-center pt-3 px-2 z-10">
+                      <img
+                        src={card.image}
+                        alt={card.title}
+                        className="h-[94%] w-auto max-w-[94%] object-contain object-bottom drop-shadow-[0_14px_24px_rgba(0,0,0,0.5)]"
+                      />
+                    </div>
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center p-6 z-10">
+                      <img
+                        src={card.image}
+                        alt={card.title}
+                        className="max-h-[60%] max-w-[85%] w-auto h-auto object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.48)] -rotate-2"
+                      />
+                    </div>
+                  )
                 ) : (
                   <>
                     <img
