@@ -35,6 +35,7 @@ export default function NavAndEnvelope({ onOpenContact, onReplayIntro, onLogoBur
     { label: 'WORK', href: '#work' },
     { label: 'ABOUT', href: '#capabilities' },
     { label: 'FAQ', href: '#faq' },
+    { label: 'REELS', href: '#reels' },
     { label: 'HIRE ME', action: 'contact' },
   ];
 

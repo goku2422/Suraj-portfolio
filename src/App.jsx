@@ -8,6 +8,7 @@ import HeroEditable from './components/HeroEditable';
 import QuoteAndCapabilities from './components/QuoteAndCapabilities';
 import WorkCollage from './components/WorkCollage';
 import BeforeYouAsk from './components/BeforeYouAsk';
+import ReelShowcase from './components/ReelShowcase';
 import UnfairAdvantageBanner from './components/UnfairAdvantageBanner';
 import EditorialFooter from './components/EditorialFooter';
 import { CaseStudyModal, ContactModal } from './components/Modals';
@@ -57,6 +58,10 @@ export default function App() {
         <QuoteAndCapabilities onOpenContact={() => setContactOpen(true)} />
         <WorkCollage onSelectProject={(proj) => setSelectedProject(proj)} />
         <BeforeYouAsk />
+        <ReelShowcase
+          onSelectProjectById={handleSelectProjectById}
+          onOpenContact={() => setContactOpen(true)}
+        />
         <UnfairAdvantageBanner onOpenContact={() => setContactOpen(true)} />
       </main>
 
