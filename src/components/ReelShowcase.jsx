@@ -78,15 +78,168 @@ function SpeechBubble({ children, rotate = '-4deg' }) {
 }
 
 /**
- * Replicates the 4-stage pinned 9:16 Reel showcase & card-flip carousel
- * right after "BEFORE YOU ASK...", themed in vintage paper (#F2EFE9),
- * crimson (#E32619), and ink black (#141414).
+ * Individual card inside the continuous scroll-scrubbed Stage 3 deck.
+ * Computes smooth x, scale, opacity, and z-order continuously from deckProgress (0 -> 4).
+ */
+function ScrollDeckCard({
+  item,
+  idx,
+  deckProgress,
+  activeRoundedIdx,
+  liked,
+  onToggleLike,
+  onOpen,
+  onPrev,
+  onNext,
+}) {
+  const x = useTransform(deckProgress, (p) => {
+    const off = idx - p;
+    if (off >= 0) return off * 255;
+    return off * 175;
+  });
+
+  const scale = useTransform(deckProgress, (p) => {
+    const dist = Math.abs(idx - p);
+    return Math.max(0.76, 1 - dist * 0.11);
+  });
+
+  const opacity = useTransform(deckProgress, (p) => {
+    const off = idx - p;
+    if (off < -1.35 || off > 2.6) return 0;
+    if (off < -0.7) return Math.max(0, 1 - (-0.7 - off) * 1.5);
+    return Math.max(0.55, 1 - Math.abs(off) * 0.18);
+  });
+
+  const isFront = activeRoundedIdx === idx;
+  const zIndex = isFront ? 35 : idx > activeRoundedIdx ? 30 - (idx - activeRoundedIdx) : 15;
+
+  if (item.isMore) {
+    return (
+      <motion.div
+        style={{ x, scale, opacity, zIndex }}
+        className="absolute left-4 lg:left-8 w-[290px] lg:w-[310px] aspect-[9/14] rounded-[28px] bg-[#E32619] border-2 border-[#F2EFE9]/35 p-7 flex flex-col items-center justify-center text-center shadow-2xl select-none"
+      >
+        <h3 className="font-display-impact text-5xl text-[#F2EFE9] leading-[0.88]">
+          MORE
+          <br />
+          REELS?
+        </h3>
+        <button
+          onClick={onOpen}
+          className="mt-6 rounded-full bg-[#F2EFE9] px-6 py-2.5 font-typewriter text-xs font-bold text-[#141414] hover:bg-[#141414] hover:text-[#F2EFE9] transition-colors cursor-pointer"
+        >
+          Work With Me
+        </button>
+      </motion.div>
+    );
+  }
+
+  const isLiked = !!liked[item.id];
+
+  return (
+    <motion.div
+      style={{ x, scale, opacity, zIndex }}
+      onClick={() => onOpen(item.id)}
+      className={`absolute left-4 lg:left-8 w-[290px] lg:w-[310px] aspect-[9/14] rounded-[28px] overflow-hidden shadow-2xl border-2 border-white/25 cursor-pointer select-none transition-[filter] duration-300 ${
+        isFront ? 'brightness-100' : 'brightness-75'
+      }`}
+    >
+      <img src={item.image} alt={item.title} className="h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-[#141414]/45" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35" />
+
+      <div className="absolute top-4 left-4 right-4 flex justify-between items-center">
+        <span className="rounded-full bg-black/55 backdrop-blur-sm px-3 py-1 font-typewriter text-[10px] text-[#F2EFE9]">
+          {item.subtitle}
+        </span>
+      </div>
+
+      <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 text-center">
+        <span className="inline-block bg-[#E32619] px-3 py-1 font-display-impact text-4xl text-[#F2EFE9] whitespace-pre-line shadow-lg">
+          {item.title}
+        </span>
+      </div>
+
+      {/* Interactive Controls on front card */}
+      {isFront && (
+        <>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onPrev();
+            }}
+            aria-label="Scroll to previous card"
+            className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-black/35 text-white hover:bg-[#F2EFE9] hover:text-[#141414] transition-colors"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onNext();
+            }}
+            aria-label="Scroll to next card"
+            className="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-black/35 text-white hover:bg-[#F2EFE9] hover:text-[#141414] transition-colors"
+          >
+            <ArrowRight className="h-4 w-4" />
+          </button>
+
+          <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpen(item.id);
+                }}
+                aria-label="Open case study"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E32619] text-white shadow-lg hover:scale-105 transition-transform"
+              >
+                <Plus className="h-4 w-4 stroke-[2.5]" />
+              </button>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleLike(item.id);
+                }}
+                aria-label="Like reel"
+                className={`flex h-10 w-10 items-center justify-center rounded-full shadow-lg transition-all ${
+                  isLiked
+                    ? 'bg-[#E32619] text-white'
+                    : 'bg-[#F2EFE9] text-[#141414]'
+                }`}
+              >
+                <Heart className={`h-4 w-4 ${isLiked ? 'fill-current' : ''}`} />
+              </button>
+            </div>
+
+            <div className="flex flex-col items-end gap-1">
+              {item.tags.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-full bg-[#F2EFE9] px-2.5 py-0.5 text-[10px] font-bold text-[#141414]"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+    </motion.div>
+  );
+}
+
+/**
+ * Pure scroll-scrubbed 4-stage Reel showcase matching the reference video:
+ * Stage 1 (Crimson Reel) -> Stage 2 (3D Card Flip on Paper) ->
+ * Stage 3 (Scroll-scrubbed Color-Shifting 9:16 Client Carousel) ->
+ * Stage 4 (Expanding Crimson Impact Statement).
  */
 export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
-  const [stage, setStage] = useState(1); // 1 | 2 | 3 | 4
-  const [deckIdx, setDeckIdx] = useState(0); // 0..REEL_SLIDES.length (last = MORE REELS?)
+  const [activeRoundedIdx, setActiveRoundedIdx] = useState(0);
+  const [mobileIdx, setMobileIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const [videoErr, setVideoErr] = useState(false);
@@ -97,32 +250,65 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
     offset: ['start start', 'end end'],
   });
 
-  useMotionValueEvent(scrollYProgress, 'change', (v) => {
-    if (v < 0.25) setStage(1);
-    else if (v < 0.5) setStage(2);
-    else if (v < 0.82) setStage(3);
-    else setStage(4);
+  // Continuous background color morph matching every stage & carousel slide
+  const backgroundColor = useTransform(
+    scrollYProgress,
+    [0, 0.14, 0.24, 0.42, 0.48, 0.56, 0.64, 0.72, 0.80, 0.86, 1],
+    [
+      '#E32619', // Stage 1 Crimson
+      '#E32619',
+      '#F2EFE9', // Stage 2 Paper
+      '#F2EFE9',
+      '#191716', // Slide 1: ATOMZ Charcoal
+      '#7A1410', // Slide 2: SWASTIK Deep Crimson
+      '#2B2927', // Slide 3: WELLNESS Slate
+      '#B81E14', // Slide 4: CLEENSOL Scarlet
+      '#E32619', // Slide 5: MORE REELS?
+      '#F2EFE9', // Stage 4 Paper Frame
+      '#F2EFE9',
+    ]
+  );
+
+  // Stage 1 text exits upward continuously while Stage 2 arrives
+  const stage1Opacity = useTransform(scrollYProgress, [0, 0.12, 0.2], [1, 1, 0]);
+  const stage1Y = useTransform(scrollYProgress, [0.1, 0.22], [0, -140]);
+
+  // Center 3D Card: flips 0 -> 180deg (0.14 -> 0.26), slides into deck (0.42 -> 0.50), hands off at 0.48
+  const flipCardRotateY = useTransform(scrollYProgress, [0.14, 0.26], [0, 180]);
+  const flipCardX = useTransform(scrollYProgress, [0.41, 0.49], ['0px', '220px']);
+  const flipCardOpacity = useTransform(scrollYProgress, [0.47, 0.51], [1, 0]);
+  const flipCardScale = useTransform(scrollYProgress, [0.41, 0.49], [1, 0.94]);
+
+  // Stage 2 text enters continuously (0.18 -> 0.28) and exits (0.40 -> 0.47)
+  const stage2Opacity = useTransform(scrollYProgress, [0.18, 0.27, 0.39, 0.47], [0, 1, 1, 0]);
+  const stage2Y = useTransform(scrollYProgress, [0.18, 0.27, 0.39, 0.47], [80, 0, 0, -90]);
+
+  // Stage 3 Deck: continuously glides cards 0 -> 4 as user scrolls 0.48 -> 0.80
+  const stage3Opacity = useTransform(scrollYProgress, [0.45, 0.50, 0.81, 0.86], [0, 1, 1, 0]);
+  const deckProgress = useTransform(scrollYProgress, [0.49, 0.80], [0, REEL_SLIDES.length]);
+
+  useMotionValueEvent(deckProgress, 'change', (val) => {
+    const rounded = Math.max(0, Math.min(REEL_SLIDES.length, Math.round(val)));
+    if (rounded !== activeRoundedIdx) setActiveRoundedIdx(rounded);
   });
 
-  const totalSlides = REEL_SLIDES.length + 1;
-  const isMoreCard = deckIdx === REEL_SLIDES.length;
-  const activeSlide = REEL_SLIDES[Math.min(deckIdx, REEL_SLIDES.length - 1)];
+  // Stage 4 Expanding Crimson Box (0.84 -> 0.95)
+  const stage4Scale = useTransform(scrollYProgress, [0.83, 0.95], [0.22, 1]);
+  const stage4Opacity = useTransform(scrollYProgress, [0.83, 0.89], [0, 1]);
+  const stage4TextOpacity = useTransform(scrollYProgress, [0.88, 0.95], [0, 1]);
 
-  const stageBg =
-    stage === 1
-      ? '#E32619'
-      : stage === 2
-      ? '#F2EFE9'
-      : stage === 3
-      ? isMoreCard
-        ? '#E32619'
-        : activeSlide.bgColor
-      : '#F2EFE9';
-
-  // 3D card flip between Stage 1 -> Stage 2 -> Stage 3
-  const centerCardRotateY = useTransform(scrollYProgress, [0.2, 0.3], [0, 180]);
-  const stage4Scale = useTransform(scrollYProgress, [0.8, 0.94], [0.28, 1]);
-  const stage4Opacity = useTransform(scrollYProgress, [0.78, 0.86], [0, 1]);
+  const scrollToSlide = (targetIdx) => {
+    if (!sectionRef.current) return;
+    const clamped = Math.max(0, Math.min(REEL_SLIDES.length, targetIdx));
+    const progressTarget = 0.49 + (clamped / REEL_SLIDES.length) * (0.80 - 0.49);
+    const rect = sectionRef.current.getBoundingClientRect();
+    const sectionTop = window.scrollY + rect.top;
+    const scrollable = sectionRef.current.offsetHeight - window.innerHeight;
+    window.scrollTo({
+      top: sectionTop + scrollable * progressTarget,
+      behavior: 'smooth',
+    });
+  };
 
   const togglePlay = () => {
     if (!videoRef.current || videoErr) {
@@ -139,40 +325,37 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
   };
 
   const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !videoRef.current.muted;
-    }
+    if (videoRef.current) videoRef.current.muted = !videoRef.current.muted;
     setIsMuted((m) => !m);
   };
 
-  const prevSlide = () => setDeckIdx((p) => (p === 0 ? totalSlides - 1 : p - 1));
-  const nextSlide = () => setDeckIdx((p) => (p === totalSlides - 1 ? 0 : p + 1));
+  const totalSlides = REEL_SLIDES.length + 1;
+  const mobileIsMore = mobileIdx === REEL_SLIDES.length;
+  const mobileActive = REEL_SLIDES[Math.min(mobileIdx, REEL_SLIDES.length - 1)];
 
   return (
     <section id="reels" ref={sectionRef} className="relative overflow-x-clip">
-      {/* DESKTOP PINNED 4-STAGE CHOREOGRAPHY (380vh) */}
-      <div className="hidden md:block relative h-[380vh]">
+      {/* DESKTOP PURE SCROLL-SCRUBBED 4-STAGE CHOREOGRAPHY */}
+      <div className="hidden md:block relative h-[560vh]">
         <motion.div
-          animate={{ backgroundColor: stageBg }}
-          transition={{ duration: 0.55, ease: 'easeInOut' }}
+          style={{ backgroundColor }}
           className="sticky top-0 h-screen w-full flex items-center justify-center px-8 overflow-hidden"
         >
-          {/* STAGE 1 & 2 SHARED CENTER 3D FLIPPING CARD */}
+          {/* CENTER 3D FLIPPING CARD (STAGE 1 -> STAGE 2 -> SLIDES INTO STAGE 3) */}
           <motion.div
-            animate={{
-              opacity: stage <= 2 ? 1 : 0,
-              scale: stage <= 2 ? 1 : 0.88,
-              x: stage === 3 ? 180 : 0,
+            style={{
+              x: flipCardX,
+              opacity: flipCardOpacity,
+              scale: flipCardScale,
+              perspective: 1200,
             }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            style={{ perspective: 1200 }}
-            className={`relative z-20 ${stage <= 2 ? 'pointer-events-auto' : 'pointer-events-none'}`}
+            className="relative z-20"
           >
             <motion.div
-              style={{ rotateY: centerCardRotateY, transformStyle: 'preserve-3d' }}
+              style={{ rotateY: flipCardRotateY, transformStyle: 'preserve-3d' }}
               className="relative w-[300px] lg:w-[330px] aspect-[9/16]"
             >
-              {/* FRONT FACE (STAGE 1): 9:16 REEL PLAYER */}
+              {/* FRONT FACE: STAGE 1 REEL PLAYER */}
               <div
                 style={{ backfaceVisibility: 'hidden' }}
                 className="absolute inset-0 rounded-[28px] overflow-hidden bg-[#141414] shadow-2xl border-2 border-[#F2EFE9]/25"
@@ -235,12 +418,9 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
                 </div>
               </div>
 
-              {/* BACK FACE (STAGE 2): CHARACTER / BRAND STORY CARD */}
+              {/* BACK FACE: STAGE 2 SURAJ CHARACTER CARD */}
               <div
-                style={{
-                  backfaceVisibility: 'hidden',
-                  transform: 'rotateY(180deg)',
-                }}
+                style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
                 className="absolute inset-0 rounded-[28px] overflow-hidden bg-[#1D1B1A] shadow-2xl border-2 border-[#141414]/15 flex flex-col justify-end"
               >
                 <img
@@ -255,13 +435,9 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
             </motion.div>
           </motion.div>
 
-          {/* STAGE 1 TEXT OVERLAY (CRIMSON BG) */}
+          {/* STAGE 1 TEXT OVERLAY */}
           <motion.div
-            animate={{
-              opacity: stage === 1 ? 1 : 0,
-              y: stage === 1 ? 0 : -24,
-            }}
-            transition={{ duration: 0.4 }}
+            style={{ opacity: stage1Opacity, y: stage1Y }}
             className="pointer-events-none absolute inset-0 mx-auto max-w-7xl px-10 flex items-center justify-between"
           >
             <h2 className="font-display-impact text-5xl lg:text-7xl text-[#F2EFE9] leading-[0.88] max-w-xs">
@@ -280,13 +456,9 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
             </div>
           </motion.div>
 
-          {/* STAGE 2 TEXT OVERLAY (VINTAGE PAPER BG) */}
+          {/* STAGE 2 TEXT OVERLAY */}
           <motion.div
-            animate={{
-              opacity: stage === 2 ? 1 : 0,
-              y: stage === 2 ? 0 : stage < 2 ? 28 : -28,
-            }}
-            transition={{ duration: 0.42 }}
+            style={{ opacity: stage2Opacity, y: stage2Y }}
             className="pointer-events-none absolute inset-0 mx-auto max-w-7xl px-10 flex items-center justify-between gap-8"
           >
             <div className="max-w-xs space-y-4">
@@ -312,18 +484,14 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
             </div>
           </motion.div>
 
-          {/* STAGE 3: STACKED 9:16 CLIENT REELS DECK (00:08 - 00:15) */}
+          {/* STAGE 3: CONTINUOUS SCROLL-SCRUBBED 9:16 CLIENT CAROUSEL */}
           <motion.div
-            animate={{
-              opacity: stage === 3 ? 1 : 0,
-              scale: stage === 3 ? 1 : 0.94,
-            }}
-            transition={{ duration: 0.45 }}
+            style={{ opacity: stage3Opacity }}
             className={`absolute inset-0 mx-auto max-w-7xl px-10 grid grid-cols-12 items-center gap-8 ${
-              stage === 3 ? 'pointer-events-auto z-30' : 'pointer-events-none z-0'
+              activeRoundedIdx >= 0 ? 'z-30' : ''
             }`}
           >
-            {/* Left Side Headline + Sticker + Client Avatar Stack */}
+            {/* Left Side Headline + Sticker + Avatar Jumpers */}
             <div className="col-span-5 space-y-6">
               <SpeechBubble rotate="4deg">
                 <Sparkles className="h-4 w-4 text-[#E32619]" />
@@ -342,17 +510,21 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
                   {DECK_AVATARS.map((img, i) => (
                     <button
                       key={img}
-                      onClick={() => setDeckIdx(i)}
+                      onClick={() => scrollToSlide(i)}
                       className={`h-12 w-12 rounded-full bg-[#F2EFE9] p-1.5 border-2 overflow-hidden transition-transform hover:scale-110 ${
-                        deckIdx === i ? 'border-[#E32619] z-10' : 'border-white/40 opacity-85'
+                        activeRoundedIdx === i
+                          ? 'border-[#E32619] z-10 scale-105'
+                          : 'border-white/40 opacity-85'
                       }`}
                     >
                       <img src={img} alt="" className="h-full w-full object-contain" />
                     </button>
                   ))}
                   <button
-                    onClick={() => setDeckIdx(REEL_SLIDES.length)}
-                    className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E32619] border-2 border-[#F2EFE9] font-display-impact text-base text-[#F2EFE9]"
+                    onClick={() => scrollToSlide(REEL_SLIDES.length)}
+                    className={`flex h-12 w-12 items-center justify-center rounded-full bg-[#E32619] border-2 border-[#F2EFE9] font-display-impact text-base text-[#F2EFE9] transition-transform ${
+                      activeRoundedIdx === REEL_SLIDES.length ? 'scale-110' : ''
+                    }`}
                   >
                     +4
                   </button>
@@ -360,171 +532,34 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
               </div>
             </div>
 
-            {/* Right Side Overlapping 9:16 Cards */}
+            {/* Right Side Smooth Scroll-Scrubbed Stacked 9:16 Deck */}
             <div className="col-span-7 relative h-[520px] flex items-center">
-              {[...REEL_SLIDES, { id: 'more', isMore: true }].map((item, idx) => {
-                const offset = idx - deckIdx;
-                if (offset < -1 || offset > 2) return null;
-                const isActive = offset === 0;
-                const tx = offset === 0 ? 0 : offset === 1 ? 225 : offset === 2 ? 390 : -150;
-                const sc = offset === 0 ? 1 : offset === 1 ? 0.9 : 0.82;
-                const zi = offset === 0 ? 30 : offset === 1 ? 20 : 10;
-                const op = offset === 0 ? 1 : offset === 1 ? 0.9 : 0.6;
-
-                if (item.isMore) {
-                  return (
-                    <motion.div
-                      key="more-reels"
-                      animate={{ x: tx, scale: sc, opacity: op }}
-                      transition={{ type: 'spring', stiffness: 240, damping: 24 }}
-                      style={{ zIndex: zi }}
-                      onClick={() => !isActive && setDeckIdx(idx)}
-                      className="absolute left-6 w-[290px] aspect-[9/14] rounded-[28px] bg-[#E32619] border-2 border-[#F2EFE9]/30 p-7 flex flex-col items-center justify-center text-center shadow-2xl cursor-pointer"
-                    >
-                      <h3 className="font-display-impact text-5xl text-[#F2EFE9] leading-[0.88]">
-                        MORE
-                        <br />
-                        REELS?
-                      </h3>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onOpenContact();
-                        }}
-                        className="mt-6 rounded-full bg-[#F2EFE9] px-6 py-2.5 font-typewriter text-xs font-bold text-[#141414] hover:bg-[#141414] hover:text-[#F2EFE9] transition-colors"
-                      >
-                        Work With Me
-                      </button>
-
-                      {isActive && (
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            prevSlide();
-                          }}
-                          aria-label="Previous reel"
-                          className="mt-6 flex h-10 w-10 items-center justify-center rounded-full border border-[#F2EFE9]/60 text-[#F2EFE9] hover:bg-[#F2EFE9] hover:text-[#141414] transition-colors"
-                        >
-                          <ArrowLeft className="h-4 w-4" />
-                        </button>
-                      )}
-                    </motion.div>
-                  );
-                }
-
-                const isLiked = !!liked[item.id];
-
-                return (
-                  <motion.div
-                    key={item.id}
-                    animate={{ x: tx, scale: sc, opacity: op }}
-                    transition={{ type: 'spring', stiffness: 240, damping: 24 }}
-                    style={{ zIndex: zi }}
-                    onClick={() =>
-                      isActive ? onSelectProjectById(item.id) : setDeckIdx(idx)
-                    }
-                    className={`absolute left-6 w-[295px] aspect-[9/14] rounded-[28px] overflow-hidden shadow-2xl border-2 border-white/20 cursor-pointer select-none ${
-                      !isActive ? 'brightness-75' : ''
-                    }`}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="h-full w-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-[#141414]/45" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/40" />
-
-                    <div className="absolute top-4 left-4 right-4 flex justify-between items-center">
-                      <span className="rounded-full bg-black/55 backdrop-blur-sm px-3 py-1 font-typewriter text-[10px] text-[#F2EFE9]">
-                        {item.subtitle}
-                      </span>
-                    </div>
-
-                    <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 text-center">
-                      <span className="inline-block bg-[#E32619] px-3 py-1 font-display-impact text-4xl text-[#F2EFE9] whitespace-pre-line shadow-lg">
-                        {item.title}
-                      </span>
-                    </div>
-
-                    {isActive && (
-                      <>
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            prevSlide();
-                          }}
-                          aria-label="Previous reel"
-                          className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-black/35 text-white hover:bg-[#F2EFE9] hover:text-[#141414] transition-colors"
-                        >
-                          <ArrowLeft className="h-4 w-4" />
-                        </button>
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            nextSlide();
-                          }}
-                          aria-label="Next reel"
-                          className="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-black/35 text-white hover:bg-[#F2EFE9] hover:text-[#141414] transition-colors"
-                        >
-                          <ArrowRight className="h-4 w-4" />
-                        </button>
-
-                        <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onSelectProjectById(item.id);
-                              }}
-                              aria-label="Open project details"
-                              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E32619] text-white shadow-lg hover:scale-105 transition-transform"
-                            >
-                              <Plus className="h-4 w-4 stroke-[2.5]" />
-                            </button>
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setLiked((l) => ({ ...l, [item.id]: !l[item.id] }));
-                              }}
-                              aria-label="Like reel"
-                              className={`flex h-10 w-10 items-center justify-center rounded-full shadow-lg transition-all ${
-                                isLiked
-                                  ? 'bg-[#E32619] text-white'
-                                  : 'bg-[#F2EFE9] text-[#141414]'
-                              }`}
-                            >
-                              <Heart className={`h-4 w-4 ${isLiked ? 'fill-current' : ''}`} />
-                            </button>
-                          </div>
-
-                          <div className="flex flex-col items-end gap-1">
-                            {item.tags.map((t) => (
-                              <span
-                                key={t}
-                                className="rounded-full bg-[#F2EFE9] px-2.5 py-0.5 text-[10px] font-bold text-[#141414]"
-                              >
-                                {t}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </>
-                    )}
-                  </motion.div>
-                );
-              })}
+              {[...REEL_SLIDES, { id: 'more', isMore: true }].map((item, idx) => (
+                <ScrollDeckCard
+                  key={item.id}
+                  item={item}
+                  idx={idx}
+                  deckProgress={deckProgress}
+                  activeRoundedIdx={activeRoundedIdx}
+                  liked={liked}
+                  onToggleLike={(id) => setLiked((l) => ({ ...l, [id]: !l[id] }))}
+                  onOpen={item.isMore ? onOpenContact : onSelectProjectById}
+                  onPrev={() => scrollToSlide(idx - 1)}
+                  onNext={() => scrollToSlide(idx + 1)}
+                />
+              ))}
             </div>
           </motion.div>
 
-          {/* STAGE 4 (00:16 - 00:18): EXPANDING CRIMSON IMPACT STATEMENT */}
+          {/* STAGE 4: EXPANDING CRIMSON IMPACT STATEMENT */}
           <motion.div
             style={{ scale: stage4Scale, opacity: stage4Opacity }}
-            className={`absolute inset-6 lg:inset-12 rounded-[32px] bg-[#E32619] flex items-center justify-center p-10 text-center shadow-2xl ${
-              stage === 4 ? 'pointer-events-auto z-40' : 'pointer-events-none z-0'
-            }`}
+            className="pointer-events-none absolute inset-6 lg:inset-12 z-40 rounded-[32px] bg-[#E32619] flex items-center justify-center p-10 text-center shadow-2xl"
           >
-            <h2 className="font-display-impact text-5xl lg:text-7xl xl:text-8xl text-[#F2EFE9] leading-[0.9] max-w-4xl">
+            <motion.h2
+              style={{ opacity: stage4TextOpacity }}
+              className="font-display-impact text-5xl lg:text-7xl xl:text-8xl text-[#F2EFE9] leading-[0.9] max-w-4xl"
+            >
               IT&apos;S THE IMPACT
               <br />
               OF REAL STORIES
@@ -533,24 +568,19 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
               <span className="inline-block bg-[#141414] px-4 py-1 text-[#F2EFE9]">
                 HIT HARD.
               </span>
-            </h2>
+            </motion.h2>
           </motion.div>
         </motion.div>
       </div>
 
-      {/* MOBILE CLEAN STACKED REEL EXPERIENCE */}
+      {/* MOBILE RESPONSIVE REEL FLOW */}
       <div className="md:hidden">
-        {/* Mobile Stage 1: Crimson Reel Player */}
         <div className="bg-[#E32619] text-[#F2EFE9] py-16 px-5 flex flex-col items-center gap-8 text-center">
           <h2 className="font-display-impact text-4xl leading-[0.9]">
             I BRING THE SPARK,
           </h2>
           <div className="relative w-[260px] aspect-[9/16] rounded-[24px] overflow-hidden bg-[#141414] shadow-2xl border-2 border-[#F2EFE9]/25">
-            <img
-              src="/work/atomz-ig.png"
-              alt="Featured Reel"
-              className="h-full w-full object-cover"
-            />
+            <img src="/work/atomz-ig.png" alt="Featured Reel" className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25" />
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
               <button
@@ -570,26 +600,23 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
           </div>
         </div>
 
-        {/* Mobile Stage 3: Client Reels Carousel */}
         <div className="bg-[#191716] text-[#F2EFE9] py-16 px-5 flex flex-col items-center text-center gap-6">
-          <h2 className="font-display-impact text-4xl">
-            I MAKE BRANDS TRULY SOCIAL.
-          </h2>
-          {!isMoreCard ? (
+          <h2 className="font-display-impact text-4xl">I MAKE THEM TRULY SOCIAL.</h2>
+          {!mobileIsMore ? (
             <div
-              onClick={() => onSelectProjectById(activeSlide.id)}
+              onClick={() => onSelectProjectById(mobileActive.id)}
               className="relative w-full max-w-[290px] aspect-[9/13] rounded-[24px] overflow-hidden border-2 border-white/20 shadow-xl"
             >
-              <img src={activeSlide.image} alt={activeSlide.title} className="h-full w-full object-cover" />
+              <img src={mobileActive.image} alt={mobileActive.title} className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-black/50" />
               <div className="absolute inset-x-4 top-1/2 -translate-y-1/2">
                 <span className="inline-block bg-[#E32619] px-3 py-1 font-display-impact text-3xl whitespace-pre-line">
-                  {activeSlide.title}
+                  {mobileActive.title}
                 </span>
               </div>
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
                 <span className="font-typewriter text-[10px] bg-black/65 px-2.5 py-1 rounded-full">
-                  {activeSlide.subtitle}
+                  {mobileActive.subtitle}
                 </span>
                 <span className="bg-[#F2EFE9] text-[#141414] rounded-full px-2.5 py-1 font-typewriter text-[10px] font-bold">
                   open ↗
@@ -609,17 +636,17 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
           )}
           <div className="flex items-center gap-4">
             <button
-              onClick={prevSlide}
+              onClick={() => setMobileIdx((p) => (p === 0 ? totalSlides - 1 : p - 1))}
               aria-label="Previous reel"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
             <span className="font-typewriter text-xs text-white/70">
-              0{deckIdx + 1} / 0{totalSlides}
+              0{mobileIdx + 1} / 0{totalSlides}
             </span>
             <button
-              onClick={nextSlide}
+              onClick={() => setMobileIdx((p) => (p === totalSlides - 1 ? 0 : p + 1))}
               aria-label="Next reel"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40"
             >
@@ -628,7 +655,6 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
           </div>
         </div>
 
-        {/* Mobile Stage 4: Impact Banner */}
         <div className="bg-[#E32619] text-[#F2EFE9] py-16 px-5 text-center">
           <h2 className="font-display-impact text-4xl leading-[0.92]">
             IT&apos;S THE IMPACT OF REAL STORIES THAT{' '}
