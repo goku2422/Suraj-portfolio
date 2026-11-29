@@ -167,7 +167,7 @@ function ScrollDeckCard({
   return (
     <motion.div
       style={{ x, scale, opacity, zIndex }}
-      onClick={() => onOpen(item.id)}
+      onClick={() => onOpen(item)}
       className={`absolute left-4 lg:left-8 w-[290px] lg:w-[310px] aspect-[9/14] rounded-[28px] overflow-hidden shadow-2xl border-2 border-white/25 cursor-pointer select-none transition-[filter] duration-300 ${
         isFront ? 'brightness-100' : 'brightness-75'
       }`}
@@ -241,9 +241,9 @@ function ScrollDeckCard({
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  onOpen(item.id);
+                  onOpen(item);
                 }}
-                aria-label="Open case study"
+                aria-label="Watch reel fullscreen"
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E32619] text-white shadow-lg hover:scale-105 transition-transform"
               >
                 <Plus className="h-4 w-4 stroke-[2.5]" />
@@ -287,7 +287,7 @@ function ScrollDeckCard({
  * Stage 3 (Scroll-scrubbed Color-Shifting 9:16 Client Carousel) ->
  * Stage 4 (Expanding Crimson Impact Statement).
  */
-export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
+export default function ReelShowcase({ onOpenReel, onOpenContact }) {
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
   const [activeRoundedIdx, setActiveRoundedIdx] = useState(0);
@@ -411,7 +411,15 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
               {/* FRONT FACE: STAGE 1 REEL PLAYER */}
               <div
                 style={{ backfaceVisibility: 'hidden' }}
-                className="absolute inset-0 rounded-[28px] overflow-hidden bg-[#141414] shadow-2xl border-2 border-[#F2EFE9]/25"
+                onClick={() =>
+                  onOpenReel?.({
+                    title: 'ATOMZ × SURAJ',
+                    subtitle: FEATURED_REEL.caption,
+                    videoUrl: FEATURED_REEL.videoUrl,
+                    poster: FEATURED_REEL.poster,
+                  })
+                }
+                className="absolute inset-0 rounded-[28px] overflow-hidden bg-[#141414] shadow-2xl border-2 border-[#F2EFE9]/25 cursor-pointer"
               >
                 {!videoErr ? (
                   <video
@@ -451,7 +459,10 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
 
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
                   <button
-                    onClick={togglePlay}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      togglePlay();
+                    }}
                     aria-label={isPlaying ? 'Pause reel' : 'Play reel'}
                     className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2EFE9] text-[#141414] shadow-lg hover:scale-105 transition-transform"
                   >
@@ -462,7 +473,10 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
                     )}
                   </button>
                   <button
-                    onClick={toggleMute}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleMute();
+                    }}
                     aria-label={isMuted ? 'Unmute reel' : 'Mute reel'}
                     className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2EFE9] text-[#141414] shadow-lg hover:scale-105 transition-transform"
                   >
@@ -596,7 +610,7 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
                   activeRoundedIdx={activeRoundedIdx}
                   liked={liked}
                   onToggleLike={(key) => setLiked((l) => ({ ...l, [key]: !l[key] }))}
-                  onOpen={item.isMore ? onOpenContact : onSelectProjectById}
+                  onOpen={item.isMore ? onOpenContact : (slide) => onOpenReel?.(slide, REEL_SLIDES)}
                   onPrev={() => scrollToSlide(idx - 1)}
                   onNext={() => scrollToSlide(idx + 1)}
                 />
@@ -632,7 +646,17 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
           <h2 className="font-display-impact text-4xl leading-[0.9]">
             I BRING THE SPARK,
           </h2>
-          <div className="relative w-[260px] aspect-[9/16] rounded-[24px] overflow-hidden bg-[#141414] shadow-2xl border-2 border-[#F2EFE9]/25">
+          <div
+            onClick={() =>
+              onOpenReel?.({
+                title: 'ATOMZ × SURAJ',
+                subtitle: FEATURED_REEL.caption,
+                videoUrl: FEATURED_REEL.videoUrl,
+                poster: FEATURED_REEL.poster,
+              })
+            }
+            className="relative w-[260px] aspect-[9/16] rounded-[24px] overflow-hidden bg-[#141414] shadow-2xl border-2 border-[#F2EFE9]/25 cursor-pointer"
+          >
             <video
               src={FEATURED_REEL.videoUrl}
               poster={FEATURED_REEL.poster}
@@ -645,7 +669,10 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25" />
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
               <button
-                onClick={toggleMute}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleMute();
+                }}
                 aria-label={isMuted ? 'Unmute reel' : 'Mute reel'}
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F2EFE9] text-[#141414]"
               >
@@ -666,8 +693,8 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
           <h2 className="font-display-impact text-4xl">I MAKE THEM TRULY SOCIAL.</h2>
           {!mobileIsMore ? (
             <div
-              onClick={() => onSelectProjectById(mobileActive.id)}
-              className="relative w-full max-w-[290px] aspect-[9/13] rounded-[24px] overflow-hidden border-2 border-white/20 shadow-xl"
+              onClick={() => onOpenReel?.(mobileActive, REEL_SLIDES)}
+              className="relative w-full max-w-[290px] aspect-[9/13] rounded-[24px] overflow-hidden border-2 border-white/20 shadow-xl cursor-pointer"
             >
               {mobileActive.videoUrl ? (
                 <video

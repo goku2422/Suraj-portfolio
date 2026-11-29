@@ -11,14 +11,25 @@ import BeforeYouAsk from './components/BeforeYouAsk';
 import ReelShowcase from './components/ReelShowcase';
 import UnfairAdvantageBanner from './components/UnfairAdvantageBanner';
 import EditorialFooter from './components/EditorialFooter';
-import { CaseStudyModal, ContactModal } from './components/Modals';
+import { CaseStudyModal, ContactModal, ReelModal } from './components/Modals';
 import { editorialData } from './data/portfolioData';
 
 export default function App() {
   const [introKey, setIntroKey] = useState(0);
   const [showIntro, setShowIntro] = useState(true);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [reelPlaylist, setReelPlaylist] = useState([]);
+  const [activeReelIdx, setActiveReelIdx] = useState(-1);
   const [contactOpen, setContactOpen] = useState(false);
+
+  const handleOpenReel = (reel, list) => {
+    const items = list && list.length ? list : [reel];
+    const idx = items.findIndex((r) => r.videoUrl === reel.videoUrl && r.title === reel.title);
+    setReelPlaylist(items);
+    setActiveReelIdx(idx >= 0 ? idx : 0);
+  };
+
+  const activeReel = activeReelIdx >= 0 ? reelPlaylist[activeReelIdx] : null;
   const [burstEvent, setBurstEvent] = useState(null);
 
   const handleLogoBurst = (x, y) => {
@@ -59,7 +70,7 @@ export default function App() {
         <WorkCollage onSelectProject={(proj) => setSelectedProject(proj)} />
         <BeforeYouAsk />
         <ReelShowcase
-          onSelectProjectById={handleSelectProjectById}
+          onOpenReel={handleOpenReel}
           onOpenContact={() => setContactOpen(true)}
         />
         <UnfairAdvantageBanner onOpenContact={() => setContactOpen(true)} />
@@ -71,6 +82,21 @@ export default function App() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
         onPutToWork={() => setContactOpen(true)}
+      />
+
+      <ReelModal
+        reel={activeReel}
+        onClose={() => setActiveReelIdx(-1)}
+        onPrev={
+          reelPlaylist.length > 1
+            ? () => setActiveReelIdx((i) => (i === 0 ? reelPlaylist.length - 1 : i - 1))
+            : undefined
+        }
+        onNext={
+          reelPlaylist.length > 1
+            ? () => setActiveReelIdx((i) => (i === reelPlaylist.length - 1 ? 0 : i + 1))
+            : undefined
+        }
       />
 
       <ContactModal

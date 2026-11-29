@@ -1,7 +1,88 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowUpRight, Check, MessageCircle, Mail } from 'lucide-react';
+import { X, ArrowUpRight, Check, MessageCircle, Mail, ArrowLeft, ArrowRight } from 'lucide-react';
 import { editorialData } from '../data/portfolioData';
+
+export function ReelModal({ reel, onClose, onPrev, onNext }) {
+  if (!reel) return null;
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4"
+      >
+        <motion.div
+          initial={{ opacity: 0, scale: 0.92, y: 18 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.94, y: 12 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+          onClick={(e) => e.stopPropagation()}
+          className="relative flex flex-col items-center gap-3 w-full max-w-[380px]"
+        >
+          {/* Top Bar */}
+          <div className="w-full flex items-center justify-between text-[#F2EFE9] px-1">
+            <div className="min-w-0 pr-3">
+              <p className="font-display-impact text-2xl sm:text-3xl tracking-tight text-[#F2EFE9] truncate">
+                {reel.title?.replace('\n', ' ')}
+              </p>
+              <p className="font-typewriter text-[10px] sm:text-xs text-[#F2EFE9]/70 truncate">
+                {reel.subtitle || reel.caption}
+              </p>
+            </div>
+            <button
+              onClick={onClose}
+              aria-label="Close reel"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E32619] text-white hover:bg-[#F2EFE9] hover:text-[#141414] transition-colors"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          {/* 9:16 Video Player */}
+          <div className="relative w-full aspect-[9/16] max-h-[78vh] rounded-[24px] overflow-hidden bg-black border-2 border-white/20 shadow-2xl">
+            <video
+              key={reel.videoUrl}
+              src={reel.videoUrl}
+              poster={reel.poster || reel.image}
+              autoPlay
+              loop
+              controls
+              playsInline
+              className="h-full w-full object-cover"
+            />
+          </div>
+
+          {/* Optional Prev / Next Reel switcher */}
+          {(onPrev || onNext) && (
+            <div className="flex items-center gap-4 pt-1">
+              <button
+                onClick={onPrev}
+                aria-label="Previous reel"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-[#F2EFE9] hover:bg-[#E32619] hover:border-[#E32619] transition-colors"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <span className="font-typewriter text-[11px] uppercase tracking-widest text-[#F2EFE9]/75">
+                Watch Reels
+              </span>
+              <button
+                onClick={onNext}
+                aria-label="Next reel"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-[#F2EFE9] hover:bg-[#E32619] hover:border-[#E32619] transition-colors"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          )}
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
 
 export function CaseStudyModal({ project, onClose, onPutToWork }) {
   if (!project) return null;
