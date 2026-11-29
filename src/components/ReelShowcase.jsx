@@ -20,21 +20,31 @@ import {
 } from 'lucide-react';
 import { editorialData } from '../data/portfolioData';
 
+const FEATURED_REEL = {
+  videoUrl: '/reels/featured-atomz.mp4',
+  poster: '/work/atomz-ig.png',
+  handle: '@atomz._.official',
+  badge: 'Suraj × ATOMZ Reel',
+  caption: 'Story-driven streetwear hook • Shot & edited for retention',
+};
+
 const REEL_SLIDES = [
   {
     id: 'atomz-official',
     title: 'ATOMZ',
-    subtitle: '54.4K Views • Storefront Hook',
+    subtitle: '54.4K Views • Hoodie & Fit Reel',
     bgColor: '#191716',
     image: '/work/atomz-ig.png',
+    videoUrl: '/reels/atomz-hoodie.mp4',
     tags: ['Reels Strategy', 'Offer Hooks', 'Streetwear Feed'],
   },
   {
     id: 'swastik-tiles',
     title: 'SWASTIK\nTILES',
-    subtitle: '298 Posts • Editorial Series',
+    subtitle: '298 Posts • Mosaic Showcase',
     bgColor: '#7A1410',
     image: '/work/swastik-ig.jpg',
+    videoUrl: '/reels/swastik-reel.mp4',
     tags: ['Visual Direction', 'Pattern Postcards', 'Showroom Reels'],
   },
   {
@@ -48,9 +58,10 @@ const REEL_SLIDES = [
   {
     id: 'cleensol-solar',
     title: 'CLEENSOL',
-    subtitle: '180 Posts • Hinglish Infotainment',
+    subtitle: '180 Posts • Hinglish Hook Reel',
     bgColor: '#B81E14',
     image: '/work/cleensol-ig.jpg',
+    videoUrl: '/reels/cleensol-reel.mp4',
     tags: ['Hinglish Hooks', 'Solar Infographics', 'Trust Content'],
   },
 ];
@@ -135,6 +146,7 @@ function ScrollDeckCard({
   }
 
   const isLiked = !!liked[item.id];
+  const [cardMuted, setCardMuted] = useState(true);
 
   return (
     <motion.div
@@ -144,14 +156,38 @@ function ScrollDeckCard({
         isFront ? 'brightness-100' : 'brightness-75'
       }`}
     >
-      <img src={item.image} alt={item.title} className="h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-[#141414]/45" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35" />
+      {item.videoUrl ? (
+        <video
+          src={item.videoUrl}
+          poster={item.image}
+          autoPlay
+          loop
+          muted={isFront ? cardMuted : true}
+          playsInline
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <img src={item.image} alt={item.title} className="h-full w-full object-cover" />
+      )}
+      <div className="absolute inset-0 bg-[#141414]/25" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/35" />
 
-      <div className="absolute top-4 left-4 right-4 flex justify-between items-center">
-        <span className="rounded-full bg-black/55 backdrop-blur-sm px-3 py-1 font-typewriter text-[10px] text-[#F2EFE9]">
+      <div className="absolute top-4 left-4 right-4 flex justify-between items-center gap-2">
+        <span className="rounded-full bg-black/55 backdrop-blur-sm px-3 py-1 font-typewriter text-[10px] text-[#F2EFE9] truncate">
           {item.subtitle}
         </span>
+        {isFront && item.videoUrl && (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setCardMuted((m) => !m);
+            }}
+            aria-label={cardMuted ? 'Unmute card reel' : 'Mute card reel'}
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/55 text-[#F2EFE9] hover:bg-[#E32619] transition-colors"
+          >
+            {cardMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+          </button>
+        )}
       </div>
 
       <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 text-center">
@@ -363,8 +399,8 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
                 {!videoErr ? (
                   <video
                     ref={videoRef}
-                    src="https://assets.mixkit.co/videos/preview/mixkit-woman-using-a-smartphone-in-a-cafe-42657-large.mp4"
-                    poster="/work/atomz-ig.png"
+                    src={FEATURED_REEL.videoUrl}
+                    poster={FEATURED_REEL.poster}
                     autoPlay
                     loop
                     muted={isMuted}
@@ -374,7 +410,7 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
                   />
                 ) : (
                   <img
-                    src="/work/atomz-ig.png"
+                    src={FEATURED_REEL.poster}
                     alt="Featured social media reel"
                     className={`h-full w-full object-cover transition-transform duration-[4000ms] ${
                       isPlaying ? 'scale-105' : 'scale-100'
@@ -384,15 +420,15 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25" />
 
                 <div className="absolute top-4 right-4 rounded-full bg-black/50 backdrop-blur-md px-3 py-1 font-typewriter text-[10px] text-[#F2EFE9] border border-white/15">
-                  @suraj.socials
+                  {FEATURED_REEL.handle}
                 </div>
 
                 <div className="absolute bottom-16 left-4 right-4 pointer-events-none">
                   <span className="inline-block bg-[#E32619] px-2 py-0.5 font-typewriter text-[10px] uppercase tracking-wider text-white mb-1">
-                    54.7K+ Organic Reels
+                    {FEATURED_REEL.badge}
                   </span>
                   <p className="text-xs font-medium text-white/95">
-                    Hooks engineered for watch-time &amp; shares
+                    {FEATURED_REEL.caption}
                   </p>
                 </div>
 
@@ -580,17 +616,26 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
             I BRING THE SPARK,
           </h2>
           <div className="relative w-[260px] aspect-[9/16] rounded-[24px] overflow-hidden bg-[#141414] shadow-2xl border-2 border-[#F2EFE9]/25">
-            <img src="/work/atomz-ig.png" alt="Featured Reel" className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25" />
+            <video
+              src={FEATURED_REEL.videoUrl}
+              poster={FEATURED_REEL.poster}
+              autoPlay
+              loop
+              muted={isMuted}
+              playsInline
+              className="h-full w-full object-cover"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25" />
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
               <button
-                onClick={togglePlay}
+                onClick={toggleMute}
+                aria-label={isMuted ? 'Unmute reel' : 'Mute reel'}
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F2EFE9] text-[#141414]"
               >
-                {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
+                {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
               </button>
               <span className="font-typewriter text-[10px] bg-[#E32619] px-2.5 py-1 rounded-full">
-                54.7K+ Reels
+                {FEATURED_REEL.badge}
               </span>
             </div>
           </div>
@@ -607,8 +652,21 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
               onClick={() => onSelectProjectById(mobileActive.id)}
               className="relative w-full max-w-[290px] aspect-[9/13] rounded-[24px] overflow-hidden border-2 border-white/20 shadow-xl"
             >
-              <img src={mobileActive.image} alt={mobileActive.title} className="h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-black/50" />
+              {mobileActive.videoUrl ? (
+                <video
+                  key={mobileActive.videoUrl}
+                  src={mobileActive.videoUrl}
+                  poster={mobileActive.image}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <img src={mobileActive.image} alt={mobileActive.title} className="h-full w-full object-cover" />
+              )}
+              <div className="absolute inset-0 bg-black/35" />
               <div className="absolute inset-x-4 top-1/2 -translate-y-1/2">
                 <span className="inline-block bg-[#E32619] px-3 py-1 font-display-impact text-3xl whitespace-pre-line">
                   {mobileActive.title}
