@@ -63,9 +63,10 @@ const REEL_SLIDES = [
     slideKey: 'wellness-gym',
     id: 'wellness-gym',
     title: 'WELLNESS\nCLUB',
-    subtitle: '54.7K & 50.1K Views • Gym POVs',
+    subtitle: '54.7K & 50.1K Views • Gym Challenge',
     bgColor: '#2B2927',
     image: '/work/wellness-ig.png',
+    videoUrl: '/reels/wellness-reel.mp4',
     tags: ['POV Comedy', 'Zumba Highlights', 'Local Reach'],
   },
   {
