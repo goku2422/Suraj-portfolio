@@ -30,6 +30,7 @@ const FEATURED_REEL = {
 
 const REEL_SLIDES = [
   {
+    slideKey: 'atomz-hoodie',
     id: 'atomz-official',
     title: 'ATOMZ',
     subtitle: '54.4K Views • Hoodie & Fit Reel',
@@ -39,6 +40,7 @@ const REEL_SLIDES = [
     tags: ['Reels Strategy', 'Offer Hooks', 'Streetwear Feed'],
   },
   {
+    slideKey: 'swastik-mosaic',
     id: 'swastik-tiles',
     title: 'SWASTIK\nTILES',
     subtitle: '298 Posts • Mosaic Showcase',
@@ -48,6 +50,17 @@ const REEL_SLIDES = [
     tags: ['Visual Direction', 'Pattern Postcards', 'Showroom Reels'],
   },
   {
+    slideKey: 'atomz-statement',
+    id: 'atomz-official',
+    title: 'ATOMZ\nFIT',
+    subtitle: 'Statement Outfit Reel',
+    bgColor: '#361310',
+    image: '/work/atomz-ig.png',
+    videoUrl: '/reels/atomz-statement.mp4',
+    tags: ['Streetwear Vibe', 'Fast Cuts', 'Brand Recall'],
+  },
+  {
+    slideKey: 'wellness-gym',
     id: 'wellness-gym',
     title: 'WELLNESS\nCLUB',
     subtitle: '54.7K & 50.1K Views • Gym POVs',
@@ -56,6 +69,7 @@ const REEL_SLIDES = [
     tags: ['POV Comedy', 'Zumba Highlights', 'Local Reach'],
   },
   {
+    slideKey: 'cleensol-solar',
     id: 'cleensol-solar',
     title: 'CLEENSOL',
     subtitle: '180 Posts • Hinglish Hook Reel',
@@ -67,10 +81,10 @@ const REEL_SLIDES = [
 ];
 
 const DECK_AVATARS = [
-  '/work/atomz-cutout.png',
-  '/work/swastik-cutout.png',
-  '/work/wellness-cutout.png',
-  '/work/cleensol-cutout.png',
+  { src: '/work/atomz-cutout.png', slideIdx: 0 },
+  { src: '/work/swastik-cutout.png', slideIdx: 1 },
+  { src: '/work/wellness-cutout.png', slideIdx: 3 },
+  { src: '/work/cleensol-cutout.png', slideIdx: 4 },
 ];
 
 function SpeechBubble({ children, rotate = '-4deg' }) {
@@ -145,7 +159,8 @@ function ScrollDeckCard({
     );
   }
 
-  const isLiked = !!liked[item.id];
+  const likeKey = item.slideKey || item.id;
+  const isLiked = !!liked[likeKey];
   const [cardMuted, setCardMuted] = useState(true);
 
   return (
@@ -235,7 +250,7 @@ function ScrollDeckCard({
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  onToggleLike(item.id);
+                  onToggleLike(likeKey);
                 }}
                 aria-label="Like reel"
                 className={`flex h-10 w-10 items-center justify-center rounded-full shadow-lg transition-all ${
@@ -289,17 +304,18 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
   // Continuous background color morph matching every stage & carousel slide
   const backgroundColor = useTransform(
     scrollYProgress,
-    [0, 0.14, 0.24, 0.42, 0.48, 0.56, 0.64, 0.72, 0.80, 0.86, 1],
+    [0, 0.14, 0.24, 0.42, 0.48, 0.54, 0.60, 0.67, 0.74, 0.80, 0.86, 1],
     [
       '#E32619', // Stage 1 Crimson
       '#E32619',
       '#F2EFE9', // Stage 2 Paper
       '#F2EFE9',
-      '#191716', // Slide 1: ATOMZ Charcoal
-      '#7A1410', // Slide 2: SWASTIK Deep Crimson
-      '#2B2927', // Slide 3: WELLNESS Slate
-      '#B81E14', // Slide 4: CLEENSOL Scarlet
-      '#E32619', // Slide 5: MORE REELS?
+      '#191716', // Slide 1: ATOMZ Hoodie
+      '#7A1410', // Slide 2: SWASTIK Mosaic
+      '#361310', // Slide 3: ATOMZ Statement
+      '#2B2927', // Slide 4: WELLNESS Club
+      '#B81E14', // Slide 5: CLEENSOL Solar
+      '#E32619', // Slide 6: MORE REELS?
       '#F2EFE9', // Stage 4 Paper Frame
       '#F2EFE9',
     ]
@@ -543,17 +559,17 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
 
               <div className="flex items-center">
                 <div className="flex -space-x-3">
-                  {DECK_AVATARS.map((img, i) => (
+                  {DECK_AVATARS.map((av) => (
                     <button
-                      key={img}
-                      onClick={() => scrollToSlide(i)}
+                      key={av.src}
+                      onClick={() => scrollToSlide(av.slideIdx)}
                       className={`h-12 w-12 rounded-full bg-[#F2EFE9] p-1.5 border-2 overflow-hidden transition-transform hover:scale-110 ${
-                        activeRoundedIdx === i
+                        activeRoundedIdx === av.slideIdx
                           ? 'border-[#E32619] z-10 scale-105'
                           : 'border-white/40 opacity-85'
                       }`}
                     >
-                      <img src={img} alt="" className="h-full w-full object-contain" />
+                      <img src={av.src} alt="" className="h-full w-full object-contain" />
                     </button>
                   ))}
                   <button
@@ -562,7 +578,7 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
                       activeRoundedIdx === REEL_SLIDES.length ? 'scale-110' : ''
                     }`}
                   >
-                    +4
+                    +5
                   </button>
                 </div>
               </div>
@@ -570,15 +586,15 @@ export default function ReelShowcase({ onSelectProjectById, onOpenContact }) {
 
             {/* Right Side Smooth Scroll-Scrubbed Stacked 9:16 Deck */}
             <div className="col-span-7 relative h-[520px] flex items-center">
-              {[...REEL_SLIDES, { id: 'more', isMore: true }].map((item, idx) => (
+              {[...REEL_SLIDES, { slideKey: 'more', id: 'more', isMore: true }].map((item, idx) => (
                 <ScrollDeckCard
-                  key={item.id}
+                  key={item.slideKey}
                   item={item}
                   idx={idx}
                   deckProgress={deckProgress}
                   activeRoundedIdx={activeRoundedIdx}
                   liked={liked}
-                  onToggleLike={(id) => setLiked((l) => ({ ...l, [id]: !l[id] }))}
+                  onToggleLike={(key) => setLiked((l) => ({ ...l, [key]: !l[key] }))}
                   onOpen={item.isMore ? onOpenContact : onSelectProjectById}
                   onPrev={() => scrollToSlide(idx - 1)}
                   onNext={() => scrollToSlide(idx + 1)}
