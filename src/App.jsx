@@ -3,6 +3,7 @@ import { AnimatePresence } from 'framer-motion';
 import IntroMontage from './components/IntroMontage';
 import RedDotCursor from './components/RedDotCursor';
 import SpiderBurstCanvas from './components/SpiderBurstCanvas';
+import SpiderSwinger from './components/SpiderSwinger';
 import NavAndEnvelope from './components/NavAndEnvelope';
 import HeroEditable from './components/HeroEditable';
 import QuoteAndCapabilities from './components/QuoteAndCapabilities';
@@ -57,6 +58,7 @@ export default function App() {
 
       <RedDotCursor />
       <SpiderBurstCanvas burstEvent={burstEvent} />
+      <SpiderSwinger ready={!showIntro} />
 
       <NavAndEnvelope
         onOpenContact={() => setContactOpen(true)}
