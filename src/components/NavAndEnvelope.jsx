@@ -1,11 +1,28 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
-import { X, Mail } from 'lucide-react';
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
+import { X } from 'lucide-react';
 import { editorialData } from '../data/portfolioData';
 
 export default function NavAndEnvelope({ onOpenContact, onReplayIntro, onLogoBurst }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeNavIdx, setActiveNavIdx] = useState(0);
+
+  // Wide scroll-driven roam, bob, and playful tilt for floating message envelope
+  const { scrollY } = useScroll();
+  const rawEnvX = useTransform(scrollY, (v) => -46 + Math.sin(v * 0.0045) * 44);
+  const rawEnvY = useTransform(scrollY, (v) => -68 + Math.cos(v * 0.0055) * 64);
+  const rawEnvRotate = useTransform(scrollY, (v) => -12 + Math.sin(v * 0.007) * 38);
+
+  const envX = useSpring(rawEnvX, { stiffness: 95, damping: 12, mass: 0.75 });
+  const envY = useSpring(rawEnvY, { stiffness: 95, damping: 12, mass: 0.75 });
+  const envRotate = useSpring(rawEnvRotate, { stiffness: 90, damping: 11, mass: 0.75 });
 
   // Smooth cursor-reactive pendulum physics for hanging Spider-Man
   const rawX = useMotionValue(0);
@@ -78,19 +95,38 @@ export default function NavAndEnvelope({ onOpenContact, onReplayIntro, onLogoBur
         </button>
       </header>
 
-      {/* Bottom-right Tilted Red Floating Envelope Button */}
-      <motion.button
-        onClick={onOpenContact}
-        aria-label="Open contact message"
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1, rotate: -10 }}
-        whileHover={{ scale: 1.12, rotate: 4 }}
-        whileTap={{ scale: 0.94 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 16 }}
-        className="fixed bottom-6 right-6 z-40 flex h-12 w-14 items-center justify-center rounded-xl bg-[#E32619] text-[#F2EFE9] shadow-xl ring-2 ring-[#F2EFE9]"
+      {/* Bottom-right Wide-Roaming & Scroll-Reactive Red Envelope Button */}
+      <motion.div
+        style={{ x: envX, y: envY, rotate: envRotate }}
+        className="fixed bottom-8 right-6 sm:bottom-10 sm:right-8 z-40 pointer-events-none"
       >
-        <Mail className="h-6 w-6 stroke-[2.2]" />
-      </motion.button>
+        <motion.div
+          animate={{
+            x: [0, -34, 8, -26, 6, -16, 0],
+            y: [0, -42, -18, -56, -10, 4, 0],
+            rotate: [-8, 14, -16, 18, -10, 8, -8],
+          }}
+          transition={{
+            duration: 9,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+          className="pointer-events-auto"
+        >
+          <motion.button
+            onClick={onOpenContact}
+            aria-label="Open contact message"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            whileHover={{ scale: 1.15, rotate: 10 }}
+            whileTap={{ scale: 0.92 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 16 }}
+            className="bg-transparent p-0 cursor-pointer drop-shadow-[0_10px_18px_rgba(170,18,10,0.34)] focus:outline-none"
+          >
+            <RedEnvelope3D className="w-16 h-12 sm:w-[70px] sm:h-[54px]" />
+          </motion.button>
+        </motion.div>
+      </motion.div>
 
       {/* Fullscreen Circular Wipe Menu Expanding From Top-Right (00:02 - 00:06) */}
       <AnimatePresence>
@@ -227,5 +263,97 @@ export default function NavAndEnvelope({ onOpenContact, onReplayIntro, onLogoBur
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+/**
+ * 3D clay-style red envelope with puffy ivory heart wax seal matching reference.
+ */
+function RedEnvelope3D({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 120 94"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <defs>
+        {/* Main pillowy red body gradient */}
+        <linearGradient id="envBodyGrad" x1="18" y1="8" x2="104" y2="88" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FF3D2A" />
+          <stop offset="48%" stopColor="#E32619" />
+          <stop offset="100%" stopColor="#A9130A" />
+        </linearGradient>
+
+        {/* Top flap clay bevel gradient */}
+        <linearGradient id="envFlapGrad" x1="60" y1="8" x2="60" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FF4B38" />
+          <stop offset="65%" stopColor="#E5271A" />
+          <stop offset="100%" stopColor="#CB1A0E" />
+        </linearGradient>
+
+        {/* Soft bottom pocket rim shading */}
+        <linearGradient id="envPocketGrad" x1="60" y1="42" x2="60" y2="88" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#D72014" />
+          <stop offset="100%" stopColor="#9E1108" />
+        </linearGradient>
+
+        {/* 3D puffy white heart gradient */}
+        <radialGradient id="heartClayGrad" cx="42%" cy="34%" r="68%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="62%" stopColor="#F5F1EB" />
+          <stop offset="100%" stopColor="#D6CEC4" />
+        </radialGradient>
+
+        {/* Soft shadow behind flap and heart */}
+        <filter id="flapShadow" x="-15%" y="-15%" width="130%" height="140%">
+          <feDropShadow dx="0" dy="3" stdDeviation="2.4" floodColor="#6E0702" floodOpacity="0.38" />
+        </filter>
+        <filter id="heartShadow" x="-30%" y="-25%" width="160%" height="170%">
+          <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" floodColor="#5C0501" floodOpacity="0.44" />
+        </filter>
+      </defs>
+
+      {/* Base pillowy rounded rectangle */}
+      <rect x="6" y="8" width="108" height="78" rx="20" fill="url(#envBodyGrad)" />
+
+      {/* Inner bottom pocket shading & side folds */}
+      <path
+        d="M14 78 L48 49 Q60 41 72 49 L106 78 C102 83 96 86 88 86 L32 86 C24 86 18 83 14 78 Z"
+        fill="url(#envPocketGrad)"
+        opacity="0.72"
+      />
+      <path
+        d="M12 75 L46 47 M108 75 L74 47"
+        stroke="#8B0E06"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        opacity="0.32"
+      />
+
+      {/* Top 3D Envelope Flap */}
+      <path
+        d="M12 22 C14 12 22 8 32 8 L88 8 C98 8 106 12 108 22 L68 53 C63 57 57 57 52 53 Z"
+        fill="url(#envFlapGrad)"
+        filter="url(#flapShadow)"
+      />
+
+      {/* Glossy top-left clay highlight rim */}
+      <path
+        d="M22 12.5 C34 10.5 80 10.5 96 12.5"
+        stroke="#FFB5AC"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        opacity="0.48"
+      />
+
+      {/* Puffy 3D White Heart Seal */}
+      <path
+        d="M60 66.5 C59.1 66.5 58.2 66.1 57.5 65.4 C51.2 59.8 45.5 54.5 45.5 48.2 C45.5 43.7 48.9 40.3 53.3 40.3 C56.1 40.3 58.5 41.7 60 43.9 C61.5 41.7 63.9 40.3 66.7 40.3 C71.1 40.3 74.5 43.7 74.5 48.2 C74.5 54.5 68.8 59.8 62.5 65.4 C61.8 66.1 60.9 66.5 60 66.5 Z"
+        fill="url(#heartClayGrad)"
+        filter="url(#heartShadow)"
+      />
+    </svg>
   );
 }
