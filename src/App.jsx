@@ -3,7 +3,6 @@ import { AnimatePresence } from 'framer-motion';
 import IntroMontage from './components/IntroMontage';
 import RedDotCursor from './components/RedDotCursor';
 import SpiderBurstCanvas from './components/SpiderBurstCanvas';
-import SpiderSwinger from './components/SpiderSwinger';
 import NavAndEnvelope from './components/NavAndEnvelope';
 import HeroEditable from './components/HeroEditable';
 import QuoteAndCapabilities from './components/QuoteAndCapabilities';
@@ -11,6 +10,11 @@ import WorkCollage from './components/WorkCollage';
 import BeforeYouAsk from './components/BeforeYouAsk';
 import ReelShowcase from './components/ReelShowcase';
 import UnfairAdvantageBanner from './components/UnfairAdvantageBanner';
+import ProofInNumbers from './components/ProofInNumbers';
+import ClientReceipts from './components/ClientReceipts';
+import SprintProcess from './components/SprintProcess';
+import RetainerPackages from './components/RetainerPackages';
+import AuditPostcard from './components/AuditPostcard';
 import EditorialFooter from './components/EditorialFooter';
 import { CaseStudyModal, ContactModal, ReelModal } from './components/Modals';
 import { editorialData } from './data/portfolioData';
@@ -58,7 +62,6 @@ export default function App() {
 
       <RedDotCursor />
       <SpiderBurstCanvas burstEvent={burstEvent} />
-      <SpiderSwinger ready={!showIntro} />
 
       <NavAndEnvelope
         onOpenContact={() => setContactOpen(true)}
@@ -76,6 +79,11 @@ export default function App() {
           onOpenContact={() => setContactOpen(true)}
         />
         <UnfairAdvantageBanner onOpenContact={() => setContactOpen(true)} />
+        <ProofInNumbers />
+        <ClientReceipts onSelectProjectById={handleSelectProjectById} />
+        <SprintProcess />
+        <RetainerPackages />
+        <AuditPostcard />
       </main>
 
       <EditorialFooter onSelectProjectById={handleSelectProjectById} />

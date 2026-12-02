@@ -214,6 +214,153 @@ export const editorialData = {
     redWords: ['HIRE', 'YOUR', 'UNFAIR', 'ADVANTAGE'],
   },
 
+  proofInNumbers: {
+    tag: '// PROOF IN NUMBERS',
+    scriptSubtitle: 'scroll stops, eyeballs earned.',
+    stats: [
+      { value: '54.7K+', label: 'PEAK ORGANIC\nREEL VIEWS', accent: 'red' },
+      { value: '740+', label: 'POSTS & REELS\nDIRECTED', accent: 'cream' },
+      { value: '4+', label: 'JAIPUR & D2C\nBRANDS SCALED', accent: 'red' },
+      { value: '48H', label: 'AVG EDIT\nTURNAROUND', accent: 'cream' },
+    ],
+    marqueeItems: [
+      'APPAREL',
+      'FITNESS & GYM',
+      'LUXURY TILES',
+      'SOLAR & CLEAN TECH',
+      'D2C BRANDS',
+    ],
+  },
+
+  clientReceipts: {
+    tag: '01 / CLIENT RECEIPTS',
+    headline: "DON'T TAKE MY\nWORD FOR IT.",
+    scriptNote: 'real founders, real receipts',
+    cards: [
+      {
+        id: 'atomz-official',
+        variant: 'dark',
+        tilt: '-2.2deg',
+        quote:
+          '“Suraj completely flipped our reels game — our storefront hooks & offer drops finally started pulling real reach.”',
+        author: '@ATOMZ._.OFFICIAL — APPAREL FOUNDER',
+        badge: 'verified',
+      },
+      {
+        id: 'wellness-gym',
+        variant: 'crimson',
+        tilt: '0.6deg',
+        dmText: 'Bro that last gym POV reel crossed 54K+ views organically!! 🔥',
+        author: 'THE WELLNESS CLUB GYM',
+        hasStarNote: true,
+      },
+      {
+        id: 'swastik-tiles',
+        variant: 'paper',
+        tilt: '2deg',
+        quote:
+          '"Cleanest showroom reels in Jaipur. Walk-ins actually mention our Instagram."',
+        author: 'SWASTIK TILES JAIPUR',
+        stamp: 'VERIFIED\nCLIENT',
+      },
+    ],
+  },
+
+  sprintProcess: {
+    headline: 'HOW WE ACTUALLY WORK',
+    scriptSubtitle: 'from zero to unfair advantage\nin 30 days',
+    steps: [
+      {
+        num: '01',
+        title: 'AUDIT &\nHOOKS',
+        body: 'Deep-dive competitor teardown & 15 scroll-stopping reel hooks.',
+        dayTag: 'DAY 01-04',
+        featured: false,
+      },
+      {
+        num: '02',
+        title: 'SHOOT\nDIRECTION',
+        body: 'Shot lists, framing & on-camera pacing that feels native, not salesy.',
+        dayTag: 'DAY 05-10',
+        featured: false,
+      },
+      {
+        num: '03',
+        title: 'REELS &\nFEED ENGINE',
+        body: 'Retention-edited reels, kinetic typography & cohesive grid drops.',
+        dayTag: 'DAY 11-25',
+        featured: true,
+      },
+      {
+        num: '04',
+        title: 'SCALE\nWHAT HITS',
+        body: 'Double down on winning formats with weekly retention reports.',
+        dayTag: 'DAY 26-30',
+        featured: false,
+      },
+    ],
+  },
+
+  retainerPackages: {
+    headline: 'PICK YOUR WEAPON',
+    scriptSubtitle: 'no bloated agency retainers — just output that moves needles.',
+    plans: [
+      {
+        num: '01 / STARTER',
+        title: 'REELS GROWTH\nENGINE',
+        variant: 'paper',
+        popular: false,
+        features: [
+          '12 Retention-Edited Reels/mo',
+          'Hook Scripting & Trend Picks',
+          'Caption & Hashtag Strategy',
+        ],
+        cta: 'LOCK THIS IN →',
+        waMessage: "Hey Suraj! I'm interested in the 01 / STARTER (Reels Growth Engine) package.",
+      },
+      {
+        num: '02 / FULL TAKEOVER',
+        title: 'UNFAIR\nADVANTAGE',
+        variant: 'crimson',
+        popular: true,
+        features: [
+          '20 Reels + Carousel Drops',
+          'Shoot Direction & Raw Guidance',
+          'Grid Aesthetic + Bio Revamp',
+          'Weekly Analytics Call',
+        ],
+        cta: 'BOOK THIS SLOT →',
+        waMessage: "Hey Suraj! I want to book the 02 / FULL TAKEOVER (Unfair Advantage) package.",
+      },
+      {
+        num: '03 / SPRINT',
+        title: 'LAUNCH &\nSHOOT DAY',
+        variant: 'dark',
+        popular: false,
+        features: [
+          '1-Day Brand Content Shoot',
+          '10 Launch-Ready Reels',
+          '48-Hour Fast Turnaround',
+        ],
+        cta: "LET'S SHOOT →",
+        waMessage: "Hey Suraj! Let's plan a 03 / SPRINT (Launch & Shoot Day) for my brand.",
+      },
+    ],
+  },
+
+  auditPostcard: {
+    eyebrow: 'BEFORE YOU SCROLL AWAY',
+    headlineLead: 'GET A FREE',
+    headlineAccent: '3-HOOK REEL\nAUDIT.',
+    scriptNote: "drop your @handle — i'll send 3 custom\nreel ideas straight to your whatsapp.",
+    stampText: 'FREE AUDIT • 24H',
+    handleLabel: 'YOUR INSTAGRAM @HANDLE',
+    handlePlaceholder: '@yourbrand',
+    goalLabel: 'BRAND NICHE / GOAL',
+    goalPlaceholder: 'e.g. apparel, gym, more local leads',
+    cta: 'SEND FOR FREE AUDIT ON WHATSAPP →',
+  },
+
   footer: {
     bio: "I'm even better in conversation.",
     subBio: 'Say hi at',
